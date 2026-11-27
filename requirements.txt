@@ -1,0 +1,10 @@
+# Original dependency versions were unavailable in the supplied executable.
+# Run on Windows with Python 3.12.
+customtkinter
+opencv-python
+Pillow
+psutil
+pyvda
+pywin32
+requests
+WMI
