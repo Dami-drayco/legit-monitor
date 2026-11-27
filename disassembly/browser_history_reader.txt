@@ -1,0 +1,535 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('\nChrome and Edge keep their own "History" SQLite file with every visited URL,\npage title, and timestamp - more accurate than guessing a domain from a\nwindow title bar. The file is locked while the browser is open, so we copy\nit first (Chrome opens it in a share-friendly mode, so a copy works even\nwhile the browser is running) and read from the copy. We never touch saved\npasswords, cookies, or form data - only the history table.\n\nIMPORTANT - first-run behaviour: on the very first check for each browser,\nwe only record the current "high water mark" and do NOT log existing\nhistory as new activity. Otherwise, on a shared rental laptop, the agent\nwould blame today\'s user for months of browsing done by previous renters.\nThis mirrors a real bug we caught and fixed in the C# version - keep this\nbehaviour, don\'t "simplify" it away.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 17           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (None)
+             10 IMPORT_NAME              1 (os)
+             12 STORE_NAME               1 (os)
+
+ 18          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               2 (None)
+             18 IMPORT_NAME              2 (shutil)
+             20 STORE_NAME               2 (shutil)
+
+ 19          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               2 (None)
+             26 IMPORT_NAME              3 (sqlite3)
+             28 STORE_NAME               3 (sqlite3)
+
+ 20          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               2 (None)
+             34 IMPORT_NAME              4 (tempfile)
+             36 STORE_NAME               4 (tempfile)
+
+ 21          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               3 (('dataclass',))
+             42 IMPORT_NAME              5 (dataclasses)
+             44 IMPORT_FROM              6 (dataclass)
+             46 STORE_NAME               6 (dataclass)
+             48 POP_TOP
+
+ 22          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               4 (('datetime', 'timedelta', 'timezone'))
+             54 IMPORT_NAME              7 (datetime)
+             56 IMPORT_FROM              7 (datetime)
+             58 STORE_NAME               7 (datetime)
+             60 IMPORT_FROM              8 (timedelta)
+             62 STORE_NAME               8 (timedelta)
+             64 IMPORT_FROM              9 (timezone)
+             66 STORE_NAME               9 (timezone)
+             68 POP_TOP
+
+ 23          70 LOAD_CONST               1 (0)
+             72 LOAD_CONST               5 (('urlparse',))
+             74 IMPORT_NAME             10 (urllib.parse)
+             76 IMPORT_FROM             11 (urlparse)
+             78 STORE_NAME              11 (urlparse)
+             80 POP_TOP
+
+ 26          82 PUSH_NULL
+             84 LOAD_NAME                7 (datetime)
+             86 LOAD_CONST               6 (1601)
+             88 LOAD_CONST               7 (1)
+             90 LOAD_CONST               7 (1)
+             92 LOAD_NAME                9 (timezone)
+             94 LOAD_ATTR               24 (utc)
+            114 KW_NAMES                 8 (('tzinfo',))
+            116 CALL                     4
+            124 STORE_NAME              13 (CHROME_EPOCH)
+
+ 29         126 LOAD_NAME                1 (os)
+            128 LOAD_ATTR               28 (path)
+            148 LOAD_ATTR               31 (NULL|self + join)
+
+ 30         168 LOAD_NAME                1 (os)
+            170 LOAD_ATTR               32 (environ)
+            190 LOAD_ATTR               35 (NULL|self + get)
+            210 LOAD_CONST               9 ('LOCALAPPDATA')
+            212 LOAD_CONST              10 ('')
+            214 CALL                     2
+            222 LOAD_CONST              11 ('Google')
+            224 LOAD_CONST              12 ('Chrome')
+            226 LOAD_CONST              13 ('User Data')
+            228 LOAD_CONST              14 ('Default')
+            230 LOAD_CONST              15 ('History')
+
+ 29         232 CALL                     6
+
+ 32         240 LOAD_NAME                1 (os)
+            242 LOAD_ATTR               28 (path)
+            262 LOAD_ATTR               31 (NULL|self + join)
+
+ 33         282 LOAD_NAME                1 (os)
+            284 LOAD_ATTR               32 (environ)
+            304 LOAD_ATTR               35 (NULL|self + get)
+            324 LOAD_CONST               9 ('LOCALAPPDATA')
+            326 LOAD_CONST              10 ('')
+            328 CALL                     2
+            336 LOAD_CONST              16 ('Microsoft')
+            338 LOAD_CONST              17 ('Edge')
+            340 LOAD_CONST              13 ('User Data')
+            342 LOAD_CONST              14 ('Default')
+            344 LOAD_CONST              15 ('History')
+
+ 32         346 CALL                     6
+
+ 28         354 LOAD_CONST              18 (('Chrome', 'Edge'))
+            356 BUILD_CONST_KEY_MAP      2
+            358 STORE_NAME              18 (KNOWN_BROWSERS)
+
+ 41         360 LOAD_NAME                6 (dataclass)
+
+ 42         362 PUSH_NULL
+            364 LOAD_BUILD_CLASS
+            366 LOAD_CONST              19 (<code object BrowserVisitEvent at 0x7fa580eed020, file "browser_history_reader.py", line 41>)
+            368 MAKE_FUNCTION            0
+            370 LOAD_CONST              20 ('BrowserVisitEvent')
+            372 CALL                     2
+
+ 41         380 CALL                     0
+
+ 42         388 STORE_NAME              19 (BrowserVisitEvent)
+
+ 51         390 PUSH_NULL
+            392 LOAD_BUILD_CLASS
+            394 LOAD_CONST              21 (<code object BrowserHistoryReader at 0x7fa580e7b4b0, file "browser_history_reader.py", line 51>)
+            396 MAKE_FUNCTION            0
+            398 LOAD_CONST              22 ('BrowserHistoryReader')
+            400 CALL                     2
+            408 STORE_NAME              20 (BrowserHistoryReader)
+            410 RETURN_CONST             2 (None)
+
+Disassembly of <code object BrowserVisitEvent at 0x7fa580eed020, file "browser_history_reader.py", line 41>:
+ 41           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BrowserVisitEvent')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 43          12 LOAD_NAME                3 (str)
+             14 LOAD_NAME                4 (__annotations__)
+             16 LOAD_CONST               1 ('username')
+             18 STORE_SUBSCR
+
+ 44          22 LOAD_NAME                3 (str)
+             24 LOAD_NAME                4 (__annotations__)
+             26 LOAD_CONST               2 ('browser')
+             28 STORE_SUBSCR
+
+ 45          32 LOAD_NAME                3 (str)
+             34 LOAD_NAME                4 (__annotations__)
+             36 LOAD_CONST               3 ('url')
+             38 STORE_SUBSCR
+
+ 46          42 LOAD_NAME                3 (str)
+             44 LOAD_NAME                4 (__annotations__)
+             46 LOAD_CONST               4 ('domain')
+             48 STORE_SUBSCR
+
+ 47          52 LOAD_NAME                3 (str)
+             54 LOAD_NAME                4 (__annotations__)
+             56 LOAD_CONST               5 ('title')
+             58 STORE_SUBSCR
+
+ 48          62 LOAD_NAME                5 (datetime)
+             64 LOAD_NAME                4 (__annotations__)
+             66 LOAD_CONST               6 ('visit_time_utc')
+             68 STORE_SUBSCR
+             72 RETURN_CONST             7 (None)
+
+Disassembly of <code object BrowserHistoryReader at 0x7fa580e7b4b0, file "browser_history_reader.py", line 51>:
+ 51           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BrowserHistoryReader')
+              8 STORE_NAME               2 (__qualname__)
+
+ 52          10 LOAD_CONST               1 (<code object __init__ at 0x7fa580e7b3c0, file "browser_history_reader.py", line 52>)
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 56          16 LOAD_CONST               2 ('username')
+             18 LOAD_NAME                4 (str)
+             20 LOAD_CONST               3 ('return')
+             22 LOAD_NAME                5 (list)
+             24 LOAD_NAME                6 (BrowserVisitEvent)
+             26 BINARY_SUBSCR
+             30 BUILD_TUPLE              4
+             32 LOAD_CONST               4 (<code object get_new_visits at 0x3e84d590, file "browser_history_reader.py", line 56>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               7 (get_new_visits)
+             38 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x7fa580e7b3c0, file "browser_history_reader.py", line 52>:
+ 52           0 RESUME                   0
+
+ 53           2 BUILD_MAP                0
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_last_seen_visit_time)
+
+ 54          16 LOAD_GLOBAL              3 (NULL + set)
+             26 CALL                     0
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (_initialized_browsers)
+             46 RETURN_CONST             0 (None)
+
+Disassembly of <code object get_new_visits at 0x3e84d590, file "browser_history_reader.py", line 56>:
+ 56           0 RESUME                   0
+
+ 57           2 BUILD_LIST               0
+              4 STORE_FAST               2 (results)
+
+ 59           6 LOAD_GLOBAL              0 (KNOWN_BROWSERS)
+             16 LOAD_ATTR                3 (NULL|self + items)
+             36 CALL                     0
+             44 GET_ITER
+        >>   46 EXTENDED_ARG             1
+             48 FOR_ITER               462 (to 976)
+             52 UNPACK_SEQUENCE          2
+             56 STORE_FAST               3 (browser)
+             58 STORE_FAST               4 (history_path)
+
+ 60          60 LOAD_GLOBAL              4 (os)
+             70 LOAD_ATTR                6 (path)
+             90 LOAD_ATTR                9 (NULL|self + exists)
+            110 LOAD_FAST                4 (history_path)
+            112 CALL                     1
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+
+ 61         122 JUMP_BACKWARD           39 (to 46)
+
+ 63     >>  124 LOAD_GLOBAL              4 (os)
+            134 LOAD_ATTR                6 (path)
+            154 LOAD_ATTR               11 (NULL|self + join)
+            174 LOAD_GLOBAL             13 (NULL + tempfile)
+            184 LOAD_ATTR               14 (gettempdir)
+            204 CALL                     0
+            212 LOAD_CONST               1 ('legit-monitor-')
+            214 LOAD_FAST                3 (browser)
+            216 FORMAT_VALUE             0
+            218 LOAD_CONST               2 ('-history.db')
+            220 BUILD_STRING             3
+            222 CALL                     2
+            230 STORE_FAST               5 (temp_copy)
+
+ 65         232 NOP
+
+ 66         234 LOAD_GLOBAL             17 (NULL + shutil)
+            244 LOAD_ATTR               18 (copyfile)
+            264 LOAD_FAST                4 (history_path)
+            266 LOAD_FAST                5 (temp_copy)
+            268 CALL                     2
+            276 POP_TOP
+
+ 68         278 LOAD_FAST                0 (self)
+            280 LOAD_ATTR               20 (_last_seen_visit_time)
+            300 LOAD_ATTR               23 (NULL|self + get)
+            320 LOAD_FAST                3 (browser)
+            322 LOAD_CONST               3 (0)
+            324 CALL                     2
+            332 STORE_FAST               6 (last_seen)
+
+ 69         334 LOAD_FAST                3 (browser)
+            336 LOAD_FAST                0 (self)
+            338 LOAD_ATTR               24 (_initialized_browsers)
+            358 CONTAINS_OP              1
+            360 STORE_FAST               7 (is_first_check)
+
+ 70         362 LOAD_FAST                6 (last_seen)
+            364 STORE_FAST               8 (max_seen_this_pass)
+
+ 72         366 LOAD_GLOBAL             27 (NULL + sqlite3)
+            376 LOAD_ATTR               28 (connect)
+            396 LOAD_CONST               4 ('file:')
+            398 LOAD_FAST                5 (temp_copy)
+            400 FORMAT_VALUE             0
+            402 LOAD_CONST               5 ('?mode=ro')
+            404 BUILD_STRING             3
+            406 LOAD_CONST               6 (True)
+            408 KW_NAMES                 7 (('uri',))
+            410 CALL                     2
+            418 STORE_FAST               9 (conn)
+
+ 73         420 NOP
+
+ 74         422 LOAD_FAST                7 (is_first_check)
+            424 POP_JUMP_IF_FALSE       46 (to 518)
+
+ 75         426 LOAD_FAST                9 (conn)
+            428 LOAD_ATTR               31 (NULL|self + execute)
+            448 LOAD_CONST               8 ('SELECT MAX(last_visit_time) FROM urls')
+            450 CALL                     1
+            458 STORE_FAST              10 (cursor)
+
+ 76         460 LOAD_FAST               10 (cursor)
+            462 LOAD_ATTR               33 (NULL|self + fetchone)
+            482 CALL                     0
+            490 STORE_FAST              11 (row)
+
+ 77         492 LOAD_FAST               11 (row)
+            494 POP_JUMP_IF_FALSE      125 (to 746)
+            496 LOAD_FAST               11 (row)
+            498 LOAD_CONST               3 (0)
+            500 BINARY_SUBSCR
+            504 POP_JUMP_IF_FALSE      120 (to 746)
+
+ 78         506 LOAD_FAST               11 (row)
+            508 LOAD_CONST               3 (0)
+            510 BINARY_SUBSCR
+            514 STORE_FAST               8 (max_seen_this_pass)
+            516 JUMP_FORWARD           114 (to 746)
+
+ 80     >>  518 LOAD_FAST                9 (conn)
+            520 LOAD_ATTR               31 (NULL|self + execute)
+
+ 81         540 LOAD_CONST               9 ('\n                            SELECT url, title, last_visit_time\n                            FROM urls\n                            WHERE last_visit_time > ?\n                            ORDER BY last_visit_time ASC\n                            LIMIT 500\n                            ')
+
+ 88         542 LOAD_FAST                6 (last_seen)
+            544 BUILD_TUPLE              1
+
+ 80         546 CALL                     2
+            554 STORE_FAST              10 (cursor)
+
+ 91         556 LOAD_FAST               10 (cursor)
+            558 GET_ITER
+        >>  560 FOR_ITER                90 (to 744)
+            564 UNPACK_SEQUENCE          3
+            568 STORE_FAST              12 (url)
+            570 STORE_FAST              13 (title)
+            572 STORE_FAST              14 (visit_time_raw)
+
+ 92         574 LOAD_FAST               14 (visit_time_raw)
+            576 LOAD_FAST                8 (max_seen_this_pass)
+            578 COMPARE_OP              68 (>)
+            582 POP_JUMP_IF_FALSE        2 (to 588)
+
+ 93         584 LOAD_FAST               14 (visit_time_raw)
+            586 STORE_FAST               8 (max_seen_this_pass)
+
+ 95     >>  588 NOP
+
+ 96         590 LOAD_GLOBAL             35 (NULL + urlparse)
+            600 LOAD_FAST               12 (url)
+            602 CALL                     1
+            610 LOAD_ATTR               36 (netloc)
+            630 STORE_FAST              15 (domain)
+
+100     >>  632 LOAD_GLOBAL             40 (CHROME_EPOCH)
+            642 LOAD_GLOBAL             43 (NULL + timedelta)
+            652 LOAD_FAST               14 (visit_time_raw)
+            654 KW_NAMES                11 (('microseconds',))
+            656 CALL                     1
+            664 BINARY_OP                0 (+)
+            668 STORE_FAST              16 (visit_time_utc)
+
+102         670 LOAD_FAST                2 (results)
+            672 LOAD_ATTR               45 (NULL|self + append)
+
+103         692 LOAD_GLOBAL             47 (NULL + BrowserVisitEvent)
+
+104         702 LOAD_FAST                1 (username)
+
+105         704 LOAD_FAST                3 (browser)
+
+106         706 LOAD_FAST               12 (url)
+
+107         708 LOAD_FAST               15 (domain)
+
+108         710 LOAD_FAST               13 (title)
+            712 COPY                     1
+            714 POP_JUMP_IF_TRUE         2 (to 720)
+            716 POP_TOP
+            718 LOAD_CONST              12 ('')
+
+109     >>  720 LOAD_FAST               16 (visit_time_utc)
+
+103         722 KW_NAMES                13 (('username', 'browser', 'url', 'domain', 'title', 'visit_time_utc'))
+            724 CALL                     6
+
+102         732 CALL                     1
+            740 POP_TOP
+            742 JUMP_BACKWARD           92 (to 560)
+
+ 91     >>  744 END_FOR
+
+113     >>  746 LOAD_FAST                9 (conn)
+            748 LOAD_ATTR               49 (NULL|self + close)
+            768 CALL                     0
+            776 POP_TOP
+
+115         778 LOAD_FAST                8 (max_seen_this_pass)
+            780 LOAD_FAST                0 (self)
+            782 LOAD_ATTR               20 (_last_seen_visit_time)
+            802 LOAD_FAST                3 (browser)
+            804 STORE_SUBSCR
+
+116         808 LOAD_FAST                0 (self)
+            810 LOAD_ATTR               24 (_initialized_browsers)
+            830 LOAD_ATTR               51 (NULL|self + add)
+            850 LOAD_FAST                3 (browser)
+            852 CALL                     1
+            860 POP_TOP
+
+123     >>  862 LOAD_GLOBAL              4 (os)
+            872 LOAD_ATTR                6 (path)
+            892 LOAD_ATTR                9 (NULL|self + exists)
+            912 LOAD_FAST                5 (temp_copy)
+            914 CALL                     1
+            922 POP_JUMP_IF_TRUE         2 (to 928)
+            924 EXTENDED_ARG             1
+            926 JUMP_BACKWARD          441 (to 46)
+
+124     >>  928 NOP
+
+125         930 LOAD_GLOBAL              5 (NULL + os)
+            940 LOAD_ATTR               52 (remove)
+            960 LOAD_FAST                5 (temp_copy)
+            962 CALL                     1
+            970 POP_TOP
+            972 EXTENDED_ARG             1
+            974 JUMP_BACKWARD          465 (to 46)
+
+ 59     >>  976 END_FOR
+
+129         978 LOAD_FAST                2 (results)
+            980 RETURN_VALUE
+        >>  982 PUSH_EXC_INFO
+
+ 97         984 LOAD_GLOBAL             38 (Exception)
+            994 CHECK_EXC_MATCH
+            996 POP_JUMP_IF_FALSE        5 (to 1008)
+            998 POP_TOP
+
+ 98        1000 LOAD_CONST              10 ('unknown')
+           1002 STORE_FAST              15 (domain)
+           1004 POP_EXCEPT
+           1006 JUMP_BACKWARD          188 (to 632)
+
+ 97     >> 1008 RERAISE                  0
+        >> 1010 COPY                     3
+           1012 POP_EXCEPT
+           1014 RERAISE                  1
+        >> 1016 PUSH_EXC_INFO
+
+113        1018 LOAD_FAST                9 (conn)
+           1020 LOAD_ATTR               49 (NULL|self + close)
+           1040 CALL                     0
+           1048 POP_TOP
+           1050 RERAISE                  0
+        >> 1052 COPY                     3
+           1054 POP_EXCEPT
+           1056 RERAISE                  1
+        >> 1058 PUSH_EXC_INFO
+
+118        1060 LOAD_GLOBAL             38 (Exception)
+           1070 CHECK_EXC_MATCH
+           1072 POP_JUMP_IF_FALSE        3 (to 1080)
+           1074 POP_TOP
+
+121        1076 POP_EXCEPT
+           1078 JUMP_BACKWARD          109 (to 862)
+
+118     >> 1080 RERAISE                  0
+        >> 1082 COPY                     3
+           1084 POP_EXCEPT
+           1086 RERAISE                  1
+        >> 1088 PUSH_EXC_INFO
+
+126        1090 LOAD_GLOBAL             54 (OSError)
+           1100 CHECK_EXC_MATCH
+           1102 POP_JUMP_IF_FALSE        4 (to 1112)
+           1104 POP_TOP
+
+127        1106 POP_EXCEPT
+           1108 EXTENDED_ARG             2
+           1110 JUMP_BACKWARD          533 (to 46)
+
+126     >> 1112 RERAISE                  0
+        >> 1114 COPY                     3
+           1116 POP_EXCEPT
+           1118 RERAISE                  1
+        >> 1120 PUSH_EXC_INFO
+
+123        1122 LOAD_GLOBAL              4 (os)
+           1132 LOAD_ATTR                6 (path)
+           1152 LOAD_ATTR                9 (NULL|self + exists)
+           1172 LOAD_FAST                5 (temp_copy)
+           1174 CALL                     1
+           1182 POP_JUMP_IF_FALSE       38 (to 1260)
+
+124        1184 NOP
+
+125        1186 LOAD_GLOBAL              5 (NULL + os)
+           1196 LOAD_ATTR               52 (remove)
+           1216 LOAD_FAST                5 (temp_copy)
+           1218 CALL                     1
+           1226 POP_TOP
+           1228 RERAISE                  0
+        >> 1230 PUSH_EXC_INFO
+
+126        1232 LOAD_GLOBAL             54 (OSError)
+           1242 CHECK_EXC_MATCH
+           1244 POP_JUMP_IF_FALSE        3 (to 1252)
+           1246 POP_TOP
+
+127        1248 POP_EXCEPT
+           1250 RERAISE                  0
+
+126     >> 1252 RERAISE                  0
+        >> 1254 COPY                     3
+           1256 POP_EXCEPT
+           1258 RERAISE                  1
+
+123     >> 1260 RERAISE                  0
+        >> 1262 COPY                     3
+           1264 POP_EXCEPT
+           1266 RERAISE                  1
+ExceptionTable:
+  234 to 418 -> 1058 [1]
+  422 to 586 -> 1016 [1]
+  590 to 630 -> 982 [2]
+  632 to 744 -> 1016 [1]
+  746 to 860 -> 1058 [1]
+  930 to 970 -> 1088 [1]
+  982 to 1002 -> 1010 [3] lasti
+  1004 to 1006 -> 1016 [1]
+  1008 to 1008 -> 1010 [3] lasti
+  1010 to 1014 -> 1016 [1]
+  1016 to 1050 -> 1052 [2] lasti
+  1052 to 1056 -> 1058 [1]
+  1058 to 1074 -> 1082 [2] lasti
+  1076 to 1078 -> 1120 [1]
+  1080 to 1080 -> 1082 [2] lasti
+  1082 to 1086 -> 1120 [1]
+  1088 to 1104 -> 1114 [2] lasti
+  1112 to 1112 -> 1114 [2] lasti
+  1120 to 1182 -> 1262 [2] lasti
+  1186 to 1226 -> 1230 [3]
+  1228 to 1228 -> 1262 [2] lasti
+  1230 to 1246 -> 1254 [4] lasti
+  1248 to 1250 -> 1262 [2] lasti
+  1252 to 1252 -> 1254 [4] lasti
+  1254 to 1260 -> 1262 [2] lasti

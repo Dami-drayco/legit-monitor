@@ -1,0 +1,194 @@
+[
+  {
+    "function": "main.log_exception",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "main.current_username",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "main.main",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=171, opname='CALL', arg=1, argval=1, argrepr='', offset=1394, starts_line=124, is_jump_target=False) in main"
+  },
+  {
+    "function": "active_window_tracker.ActiveWindowTracker.get_active_window",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=240, starts_line=40, is_jump_target=False) in get_active_window"
+  },
+  {
+    "function": "browser_history_reader.BrowserHistoryReader.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "browser_history_reader.BrowserHistoryReader.get_new_visits",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=982, starts_line=129, is_jump_target=False) in get_new_visits"
+  },
+  {
+    "function": "device_info.DeviceInfoService.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "device_info.DeviceInfoService.get_device_info",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=478, starts_line=61, is_jump_target=False) in get_device_info"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "local_database.LocalDatabaseService._connect",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "local_database.LocalDatabaseService._initialize",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=136, starts_line=80, is_jump_target=False) in _initialize"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.insert_session_event",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=262, starts_line=96, is_jump_target=False) in insert_session_event"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.insert_app_usage_event",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=302, starts_line=115, is_jump_target=False) in insert_app_usage_event"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.insert_browser_visit_event",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=388, starts_line=132, is_jump_target=False) in insert_browser_visit_event"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.get_unsynced_data",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=99, opname='SWAP', arg=2, argval=2, argrepr='', offset=440, starts_line=147, is_jump_target=False) in get_unsynced_data"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.mark_as_synced",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=254, starts_line=162, is_jump_target=False) in mark_as_synced"
+  },
+  {
+    "function": "local_database.LocalDatabaseService.cleanup_synced_data",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=238, starts_line=176, is_jump_target=False) in cleanup_synced_data"
+  },
+  {
+    "function": "login_ui.resource_path",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=100, starts_line=18, is_jump_target=False) in resource_path"
+  },
+  {
+    "function": "login_ui.WindowsKeyboardHook.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.WindowsKeyboardHook.install",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.WindowsKeyboardHook.uninstall",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.WindowsKeyboardHook.low_level_keyboard_handler",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.pin_to_desktops",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=2710, starts_line=222, is_jump_target=False) in pin_to_desktops"
+  },
+  {
+    "function": "login_ui.LockScreenUI.on_hidden_click",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.disable_event",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.shake_card",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.trigger_error",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.toggle_password",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.attempt_login",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.post_login",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=398, starts_line=318, is_jump_target=False) in post_login"
+  },
+  {
+    "function": "login_ui.LockScreenUI.on_login_success",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.LockScreenUI.run",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "login_ui.show_lock_screen",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "session_tracker.SessionTracker.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "session_tracker.SessionTracker.start",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "session_tracker.SessionTracker._run_message_pump",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "session_tracker.SessionTracker._wnd_proc",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "session_tracker.SessionTracker.stop",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "sync_worker.SyncWorker.__init__",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "sync_worker.SyncWorker.start",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "sync_worker.SyncWorker.stop",
+    "status": "fragment recovered, syntax checked"
+  },
+  {
+    "function": "sync_worker.SyncWorker.force_sync",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=35, opname='PUSH_EXC_INFO', arg=None, argval=None, argrepr='', offset=864, starts_line=32, is_jump_target=False) in force_sync"
+  },
+  {
+    "function": "sync_worker.SyncWorker._run_loop",
+    "status": "bytecode only",
+    "reason": "DecompilationError: Failed to decompile instruction Instruction(opcode=115, opname='POP_JUMP_IF_TRUE', arg=75, argval=204, argrepr='to 204', offset=52, starts_line=60, is_jump_target=False) in _run_loop"
+  }
+]

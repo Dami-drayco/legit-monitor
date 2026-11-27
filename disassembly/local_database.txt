@@ -1,0 +1,704 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("\nEvery write here lands in a local SQLite file first - this is what keeps the\nagent working even if the laptop has no internet at that moment. A separate\nsync process (built when the central portal's bridge/API exists) will read\nthe Synced = 0 rows, push them to the API, and mark them synced.\n")
+              4 STORE_NAME               0 (__doc__)
+
+  8           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (None)
+             10 IMPORT_NAME              1 (os)
+             12 STORE_NAME               1 (os)
+
+  9          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               2 (None)
+             18 IMPORT_NAME              2 (sqlite3)
+             20 STORE_NAME               2 (sqlite3)
+
+ 10          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               3 (('datetime',))
+             26 IMPORT_NAME              3 (datetime)
+             28 IMPORT_FROM              3 (datetime)
+             30 STORE_NAME               3 (datetime)
+             32 POP_TOP
+
+ 12          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('DeviceInfo',))
+             38 IMPORT_NAME              4 (device_info)
+             40 IMPORT_FROM              5 (DeviceInfo)
+             42 STORE_NAME               5 (DeviceInfo)
+             44 POP_TOP
+
+ 15          46 PUSH_NULL
+             48 LOAD_BUILD_CLASS
+             50 LOAD_CONST               5 (<code object LocalDatabaseService at 0x7fa580f435d0, file "local_database.py", line 15>)
+             52 MAKE_FUNCTION            0
+             54 LOAD_CONST               6 ('LocalDatabaseService')
+             56 CALL                     2
+             64 STORE_NAME               6 (LocalDatabaseService)
+             66 RETURN_CONST             2 (None)
+
+Disassembly of <code object LocalDatabaseService at 0x7fa580f435d0, file "local_database.py", line 15>:
+ 15           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('LocalDatabaseService')
+              8 STORE_NAME               2 (__qualname__)
+
+ 16          10 LOAD_CONST              24 (('legit-monitor-local.db',))
+             12 LOAD_CONST               1 ('db_filename')
+             14 LOAD_NAME                3 (str)
+             16 BUILD_TUPLE              2
+             18 LOAD_CONST               2 (<code object __init__ at 0x7fa580e45890, file "local_database.py", line 16>)
+             20 MAKE_FUNCTION            5 (defaults, annotations)
+             22 STORE_NAME               4 (__init__)
+
+ 23          24 LOAD_CONST               3 ('return')
+             26 LOAD_NAME                5 (sqlite3)
+             28 LOAD_ATTR               12 (Connection)
+             48 BUILD_TUPLE              2
+             50 LOAD_CONST               4 (<code object _connect at 0x7fa580e63730, file "local_database.py", line 23>)
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               7 (_connect)
+
+ 26          56 LOAD_CONST              25 (('return', None))
+             58 LOAD_CONST               6 (<code object _initialize at 0x7fa580fd74b0, file "local_database.py", line 26>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME               8 (_initialize)
+
+ 82          64 LOAD_CONST               7 ('session_id')
+             66 LOAD_NAME                9 (int)
+             68 LOAD_CONST               8 ('username')
+             70 LOAD_NAME                3 (str)
+             72 LOAD_CONST               9 ('event_type')
+             74 LOAD_NAME                3 (str)
+             76 LOAD_CONST              10 ('event_time_utc')
+             78 LOAD_NAME               10 (datetime)
+             80 LOAD_CONST              11 ('device')
+             82 LOAD_NAME               11 (DeviceInfo)
+             84 LOAD_CONST               3 ('return')
+             86 LOAD_CONST               5 (None)
+             88 BUILD_TUPLE             12
+             90 LOAD_CONST              12 (<code object insert_session_event at 0x7fa580fd2eb0, file "local_database.py", line 82>)
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              12 (insert_session_event)
+
+ 98          96 LOAD_CONST               7 ('session_id')
+             98 LOAD_NAME                9 (int)
+            100 LOAD_CONST               8 ('username')
+            102 LOAD_NAME                3 (str)
+            104 LOAD_CONST              13 ('app_name')
+            106 LOAD_NAME                3 (str)
+            108 LOAD_CONST              14 ('window_title')
+            110 LOAD_NAME                3 (str)
+            112 LOAD_CONST              15 ('start_time_utc')
+
+ 99         114 LOAD_NAME               10 (datetime)
+
+ 98         116 LOAD_CONST              16 ('end_time_utc')
+
+ 99         118 LOAD_NAME               10 (datetime)
+            120 LOAD_CONST               5 (None)
+            122 BINARY_OP                7 (|)
+
+ 98         126 LOAD_CONST              11 ('device')
+
+100         128 LOAD_NAME               11 (DeviceInfo)
+
+ 98         130 LOAD_CONST               3 ('return')
+
+100         132 LOAD_CONST               5 (None)
+
+ 98         134 BUILD_TUPLE             16
+            136 LOAD_CONST              17 (<code object insert_app_usage_event at 0x3e8bb870, file "local_database.py", line 98>)
+            138 MAKE_FUNCTION            4 (annotations)
+            140 STORE_NAME              13 (insert_app_usage_event)
+
+117         142 LOAD_CONST               7 ('session_id')
+            144 LOAD_NAME                9 (int)
+            146 LOAD_CONST              11 ('device')
+            148 LOAD_NAME               11 (DeviceInfo)
+            150 LOAD_CONST               3 ('return')
+            152 LOAD_CONST               5 (None)
+            154 BUILD_TUPLE              6
+            156 LOAD_CONST              18 (<code object insert_browser_visit_event at 0x3e84db50, file "local_database.py", line 117>)
+            158 MAKE_FUNCTION            4 (annotations)
+            160 STORE_NAME              14 (insert_browser_visit_event)
+
+134         162 LOAD_CONST               3 ('return')
+            164 LOAD_NAME               15 (dict)
+            166 BUILD_TUPLE              2
+            168 LOAD_CONST              19 (<code object get_unsynced_data at 0x3e7fd040, file "local_database.py", line 134>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              16 (get_unsynced_data)
+
+149         174 LOAD_CONST              20 ('table_name')
+            176 LOAD_NAME                3 (str)
+            178 LOAD_CONST              21 ('ids')
+            180 LOAD_NAME               17 (list)
+            182 LOAD_NAME                9 (int)
+            184 BINARY_SUBSCR
+            188 LOAD_CONST               3 ('return')
+            190 LOAD_CONST               5 (None)
+            192 BUILD_TUPLE              6
+            194 LOAD_CONST              22 (<code object mark_as_synced at 0x7fa580fd30a0, file "local_database.py", line 149>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              18 (mark_as_synced)
+
+164         200 LOAD_CONST              25 (('return', None))
+            202 LOAD_CONST              23 (<code object cleanup_synced_data at 0x7fa580e45c50, file "local_database.py", line 164>)
+            204 MAKE_FUNCTION            4 (annotations)
+            206 STORE_NAME              19 (cleanup_synced_data)
+            208 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x7fa580e45890, file "local_database.py", line 16>:
+ 16           0 RESUME                   0
+
+ 18           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_GLOBAL              0 (os)
+             62 LOAD_ATTR                6 (environ)
+             82 LOAD_ATTR                9 (NULL|self + get)
+            102 LOAD_CONST               1 ('PROGRAMDATA')
+            104 LOAD_CONST               2 ('C:\\ProgramData')
+            106 CALL                     2
+            114 LOAD_CONST               3 ('LegitMonitorAgent')
+            116 CALL                     2
+            124 STORE_FAST               2 (db_dir)
+
+ 19         126 LOAD_GLOBAL              1 (NULL + os)
+            136 LOAD_ATTR               10 (makedirs)
+            156 LOAD_FAST                2 (db_dir)
+            158 LOAD_CONST               4 (True)
+            160 KW_NAMES                 5 (('exist_ok',))
+            162 CALL                     2
+            170 POP_TOP
+
+ 20         172 LOAD_GLOBAL              0 (os)
+            182 LOAD_ATTR                2 (path)
+            202 LOAD_ATTR                5 (NULL|self + join)
+            222 LOAD_FAST                2 (db_dir)
+            224 LOAD_FAST                1 (db_filename)
+            226 CALL                     2
+            234 LOAD_FAST                0 (self)
+            236 STORE_ATTR               6 (_db_path)
+
+ 21         246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR               15 (NULL|self + _initialize)
+            268 CALL                     0
+            276 POP_TOP
+            278 RETURN_CONST             0 (None)
+
+Disassembly of <code object _connect at 0x7fa580e63730, file "local_database.py", line 23>:
+ 23           0 RESUME                   0
+
+ 24           2 LOAD_GLOBAL              1 (NULL + sqlite3)
+             12 LOAD_ATTR                2 (connect)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (_db_path)
+             54 CALL                     1
+             62 RETURN_VALUE
+
+Disassembly of <code object _initialize at 0x7fa580fd74b0, file "local_database.py", line 26>:
+ 26           0 RESUME                   0
+
+ 27           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               1 (conn)
+
+ 28          34 NOP
+
+ 29          36 LOAD_FAST                1 (conn)
+             38 LOAD_ATTR                3 (NULL|self + executescript)
+
+ 30          58 LOAD_CONST               1 ('\n                CREATE TABLE IF NOT EXISTS SessionEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    EventType TEXT NOT NULL,\n                    EventTimeUtc TEXT NOT NULL,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE TABLE IF NOT EXISTS AppUsageEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    AppName TEXT NOT NULL,\n                    WindowTitle TEXT NOT NULL,\n                    StartTimeUtc TEXT NOT NULL,\n                    EndTimeUtc TEXT,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE TABLE IF NOT EXISTS BrowserVisitEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    Browser TEXT NOT NULL,\n                    Url TEXT NOT NULL,\n                    Domain TEXT NOT NULL,\n                    Title TEXT NOT NULL,\n                    VisitTimeUtc TEXT NOT NULL,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE INDEX IF NOT EXISTS idx_browser_visittime ON BrowserVisitEvents(VisitTimeUtc);\n                ')
+
+ 29          60 CALL                     1
+             68 POP_TOP
+
+ 78          70 LOAD_FAST                1 (conn)
+             72 LOAD_ATTR                5 (NULL|self + commit)
+             92 CALL                     0
+            100 POP_TOP
+
+ 80         102 LOAD_FAST                1 (conn)
+            104 LOAD_ATTR                7 (NULL|self + close)
+            124 CALL                     0
+            132 POP_TOP
+            134 RETURN_CONST             0 (None)
+        >>  136 PUSH_EXC_INFO
+            138 LOAD_FAST                1 (conn)
+            140 LOAD_ATTR                7 (NULL|self + close)
+            160 CALL                     0
+            168 POP_TOP
+            170 RERAISE                  0
+        >>  172 COPY                     3
+            174 POP_EXCEPT
+            176 RERAISE                  1
+ExceptionTable:
+  36 to 100 -> 136 [0]
+  136 to 170 -> 172 [1] lasti
+
+Disassembly of <code object insert_session_event at 0x7fa580fd2eb0, file "local_database.py", line 82>:
+ 82           0 RESUME                   0
+
+ 83           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               6 (conn)
+
+ 84          34 NOP
+
+ 85          36 LOAD_FAST                6 (conn)
+             38 LOAD_ATTR                3 (NULL|self + execute)
+
+ 86          58 LOAD_CONST               1 ('\n                INSERT INTO SessionEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, EventType, EventTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?)\n                ')
+
+ 91          60 LOAD_FAST                1 (session_id)
+             62 LOAD_FAST                5 (device)
+             64 LOAD_ATTR                4 (serial_number)
+             84 LOAD_FAST                5 (device)
+             86 LOAD_ATTR                6 (manufacturer)
+            106 LOAD_FAST                5 (device)
+            108 LOAD_ATTR                8 (model)
+            128 LOAD_FAST                5 (device)
+            130 LOAD_ATTR               10 (hostname)
+
+ 92         150 LOAD_FAST                2 (username)
+            152 LOAD_FAST                3 (event_type)
+            154 LOAD_FAST                4 (event_time_utc)
+            156 LOAD_ATTR               13 (NULL|self + isoformat)
+            176 CALL                     0
+
+ 91         184 BUILD_TUPLE              8
+
+ 85         186 CALL                     2
+            194 POP_TOP
+
+ 94         196 LOAD_FAST                6 (conn)
+            198 LOAD_ATTR               15 (NULL|self + commit)
+            218 CALL                     0
+            226 POP_TOP
+
+ 96         228 LOAD_FAST                6 (conn)
+            230 LOAD_ATTR               17 (NULL|self + close)
+            250 CALL                     0
+            258 POP_TOP
+            260 RETURN_CONST             0 (None)
+        >>  262 PUSH_EXC_INFO
+            264 LOAD_FAST                6 (conn)
+            266 LOAD_ATTR               17 (NULL|self + close)
+            286 CALL                     0
+            294 POP_TOP
+            296 RERAISE                  0
+        >>  298 COPY                     3
+            300 POP_EXCEPT
+            302 RERAISE                  1
+ExceptionTable:
+  36 to 226 -> 262 [0]
+  262 to 296 -> 298 [1] lasti
+
+Disassembly of <code object insert_app_usage_event at 0x3e8bb870, file "local_database.py", line 98>:
+ 98           0 RESUME                   0
+
+101           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               8 (conn)
+
+102          34 NOP
+
+103          36 LOAD_FAST                8 (conn)
+             38 LOAD_ATTR                3 (NULL|self + execute)
+
+104          58 LOAD_CONST               1 ('\n                INSERT INTO AppUsageEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, AppName, WindowTitle, StartTimeUtc, EndTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n                ')
+
+109          60 LOAD_FAST                1 (session_id)
+             62 LOAD_FAST                7 (device)
+             64 LOAD_ATTR                4 (serial_number)
+             84 LOAD_FAST                7 (device)
+             86 LOAD_ATTR                6 (manufacturer)
+            106 LOAD_FAST                7 (device)
+            108 LOAD_ATTR                8 (model)
+            128 LOAD_FAST                7 (device)
+            130 LOAD_ATTR               10 (hostname)
+
+110         150 LOAD_FAST                2 (username)
+            152 LOAD_FAST                3 (app_name)
+            154 LOAD_FAST                4 (window_title)
+            156 LOAD_FAST                5 (start_time_utc)
+            158 LOAD_ATTR               13 (NULL|self + isoformat)
+            178 CALL                     0
+
+111         186 LOAD_FAST                6 (end_time_utc)
+            188 POP_JUMP_IF_FALSE       16 (to 222)
+            190 LOAD_FAST                6 (end_time_utc)
+            192 LOAD_ATTR               13 (NULL|self + isoformat)
+            212 CALL                     0
+            220 JUMP_FORWARD             1 (to 224)
+        >>  222 LOAD_CONST               0 (None)
+
+109     >>  224 BUILD_TUPLE             10
+
+103         226 CALL                     2
+            234 POP_TOP
+
+113         236 LOAD_FAST                8 (conn)
+            238 LOAD_ATTR               15 (NULL|self + commit)
+            258 CALL                     0
+            266 POP_TOP
+
+115         268 LOAD_FAST                8 (conn)
+            270 LOAD_ATTR               17 (NULL|self + close)
+            290 CALL                     0
+            298 POP_TOP
+            300 RETURN_CONST             0 (None)
+        >>  302 PUSH_EXC_INFO
+            304 LOAD_FAST                8 (conn)
+            306 LOAD_ATTR               17 (NULL|self + close)
+            326 CALL                     0
+            334 POP_TOP
+            336 RERAISE                  0
+        >>  338 COPY                     3
+            340 POP_EXCEPT
+            342 RERAISE                  1
+ExceptionTable:
+  36 to 266 -> 302 [0]
+  302 to 336 -> 338 [1] lasti
+
+Disassembly of <code object insert_browser_visit_event at 0x3e84db50, file "local_database.py", line 117>:
+117           0 RESUME                   0
+
+118           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               4 (conn)
+
+119          34 NOP
+
+120          36 LOAD_FAST                4 (conn)
+             38 LOAD_ATTR                3 (NULL|self + execute)
+
+121          58 LOAD_CONST               1 ('\n                INSERT INTO BrowserVisitEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, Browser, Url, Domain, Title, VisitTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n                ')
+
+126          60 LOAD_FAST                1 (session_id)
+             62 LOAD_FAST                3 (device)
+             64 LOAD_ATTR                4 (serial_number)
+             84 LOAD_FAST                3 (device)
+             86 LOAD_ATTR                6 (manufacturer)
+            106 LOAD_FAST                3 (device)
+            108 LOAD_ATTR                8 (model)
+            128 LOAD_FAST                3 (device)
+            130 LOAD_ATTR               10 (hostname)
+
+127         150 LOAD_FAST                2 (visit)
+            152 LOAD_ATTR               12 (username)
+            172 LOAD_FAST                2 (visit)
+            174 LOAD_ATTR               14 (browser)
+            194 LOAD_FAST                2 (visit)
+            196 LOAD_ATTR               16 (url)
+            216 LOAD_FAST                2 (visit)
+            218 LOAD_ATTR               18 (domain)
+            238 LOAD_FAST                2 (visit)
+            240 LOAD_ATTR               20 (title)
+
+128         260 LOAD_FAST                2 (visit)
+            262 LOAD_ATTR               22 (visit_time_utc)
+            282 LOAD_ATTR               25 (NULL|self + isoformat)
+            302 CALL                     0
+
+126         310 BUILD_TUPLE             11
+
+120         312 CALL                     2
+            320 POP_TOP
+
+130         322 LOAD_FAST                4 (conn)
+            324 LOAD_ATTR               27 (NULL|self + commit)
+            344 CALL                     0
+            352 POP_TOP
+
+132         354 LOAD_FAST                4 (conn)
+            356 LOAD_ATTR               29 (NULL|self + close)
+            376 CALL                     0
+            384 POP_TOP
+            386 RETURN_CONST             0 (None)
+        >>  388 PUSH_EXC_INFO
+            390 LOAD_FAST                4 (conn)
+            392 LOAD_ATTR               29 (NULL|self + close)
+            412 CALL                     0
+            420 POP_TOP
+            422 RERAISE                  0
+        >>  424 COPY                     3
+            426 POP_EXCEPT
+            428 RERAISE                  1
+ExceptionTable:
+  36 to 352 -> 388 [0]
+  388 to 422 -> 424 [1] lasti
+
+Disassembly of <code object get_unsynced_data at 0x3e7fd040, file "local_database.py", line 134>:
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               1 (conn)
+
+136          34 LOAD_GLOBAL              2 (sqlite3)
+             44 LOAD_ATTR                4 (Row)
+             64 LOAD_FAST                1 (conn)
+             66 STORE_ATTR               3 (row_factory)
+
+137          76 NOP
+
+138          78 LOAD_FAST                1 (conn)
+             80 LOAD_ATTR                9 (NULL|self + execute)
+            100 LOAD_CONST               1 ('SELECT * FROM SessionEvents WHERE Synced = 0')
+            102 CALL                     1
+            110 LOAD_ATTR               11 (NULL|self + fetchall)
+            130 CALL                     0
+            138 GET_ITER
+            140 LOAD_FAST_AND_CLEAR      2 (row)
+            142 SWAP                     2
+            144 BUILD_LIST               0
+            146 SWAP                     2
+        >>  148 FOR_ITER                13 (to 178)
+            152 STORE_FAST               2 (row)
+            154 LOAD_GLOBAL             13 (NULL + dict)
+            164 LOAD_FAST                2 (row)
+            166 CALL                     1
+            174 LIST_APPEND              2
+            176 JUMP_BACKWARD           15 (to 148)
+        >>  178 END_FOR
+            180 STORE_FAST               3 (session_events)
+            182 STORE_FAST               2 (row)
+
+139         184 LOAD_FAST                1 (conn)
+            186 LOAD_ATTR                9 (NULL|self + execute)
+            206 LOAD_CONST               2 ('SELECT * FROM AppUsageEvents WHERE Synced = 0')
+            208 CALL                     1
+            216 LOAD_ATTR               11 (NULL|self + fetchall)
+            236 CALL                     0
+            244 GET_ITER
+            246 LOAD_FAST_AND_CLEAR      2 (row)
+            248 SWAP                     2
+            250 BUILD_LIST               0
+            252 SWAP                     2
+        >>  254 FOR_ITER                13 (to 284)
+            258 STORE_FAST               2 (row)
+            260 LOAD_GLOBAL             13 (NULL + dict)
+            270 LOAD_FAST                2 (row)
+            272 CALL                     1
+            280 LIST_APPEND              2
+            282 JUMP_BACKWARD           15 (to 254)
+        >>  284 END_FOR
+            286 STORE_FAST               4 (app_usage_events)
+            288 STORE_FAST               2 (row)
+
+140         290 LOAD_FAST                1 (conn)
+            292 LOAD_ATTR                9 (NULL|self + execute)
+            312 LOAD_CONST               3 ('SELECT * FROM BrowserVisitEvents WHERE Synced = 0')
+            314 CALL                     1
+            322 LOAD_ATTR               11 (NULL|self + fetchall)
+            342 CALL                     0
+            350 GET_ITER
+            352 LOAD_FAST_AND_CLEAR      2 (row)
+            354 SWAP                     2
+            356 BUILD_LIST               0
+            358 SWAP                     2
+        >>  360 FOR_ITER                13 (to 390)
+            364 STORE_FAST               2 (row)
+            366 LOAD_GLOBAL             13 (NULL + dict)
+            376 LOAD_FAST                2 (row)
+            378 CALL                     1
+            386 LIST_APPEND              2
+            388 JUMP_BACKWARD           15 (to 360)
+        >>  390 END_FOR
+            392 STORE_FAST               5 (browser_visit_events)
+            394 STORE_FAST               2 (row)
+
+142         396 LOAD_FAST                3 (session_events)
+
+143         398 LOAD_FAST                4 (app_usage_events)
+
+144         400 LOAD_FAST                5 (browser_visit_events)
+
+141         402 LOAD_CONST               4 (('session_events', 'app_usage_events', 'browser_visit_events'))
+            404 BUILD_CONST_KEY_MAP      3
+
+147         406 LOAD_FAST                1 (conn)
+            408 LOAD_ATTR               15 (NULL|self + close)
+            428 CALL                     0
+            436 POP_TOP
+            438 RETURN_VALUE
+        >>  440 SWAP                     2
+            442 POP_TOP
+
+138         444 SWAP                     2
+            446 STORE_FAST               2 (row)
+            448 RERAISE                  0
+        >>  450 SWAP                     2
+            452 POP_TOP
+
+139         454 SWAP                     2
+            456 STORE_FAST               2 (row)
+            458 RERAISE                  0
+        >>  460 SWAP                     2
+            462 POP_TOP
+
+140         464 SWAP                     2
+            466 STORE_FAST               2 (row)
+            468 RERAISE                  0
+        >>  470 PUSH_EXC_INFO
+
+147         472 LOAD_FAST                1 (conn)
+            474 LOAD_ATTR               15 (NULL|self + close)
+            494 CALL                     0
+            502 POP_TOP
+            504 RERAISE                  0
+        >>  506 COPY                     3
+            508 POP_EXCEPT
+            510 RERAISE                  1
+ExceptionTable:
+  78 to 142 -> 470 [0]
+  144 to 178 -> 440 [2]
+  180 to 248 -> 470 [0]
+  250 to 284 -> 450 [2]
+  286 to 354 -> 470 [0]
+  356 to 390 -> 460 [2]
+  392 to 404 -> 470 [0]
+  440 to 468 -> 470 [0]
+  470 to 504 -> 506 [1] lasti
+
+Disassembly of <code object mark_as_synced at 0x7fa580fd30a0, file "local_database.py", line 149>:
+149           0 RESUME                   0
+
+150           2 LOAD_FAST                2 (ids)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+151           6 RETURN_CONST             0 (None)
+
+152     >>    8 BUILD_SET                0
+             10 LOAD_CONST               1 (frozenset({'SessionEvents', 'BrowserVisitEvents', 'AppUsageEvents'}))
+             12 SET_UPDATE               1
+             14 STORE_FAST               3 (allowed_tables)
+
+153          16 LOAD_FAST                1 (table_name)
+             18 LOAD_FAST                3 (allowed_tables)
+             20 CONTAINS_OP              1
+             22 POP_JUMP_IF_FALSE       11 (to 46)
+
+154          24 LOAD_GLOBAL              1 (NULL + ValueError)
+             34 LOAD_CONST               2 ('Invalid table name')
+             36 CALL                     1
+             44 RAISE_VARARGS            1
+
+156     >>   46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                3 (NULL|self + _connect)
+             68 CALL                     0
+             76 STORE_FAST               4 (conn)
+
+157          78 NOP
+
+158          80 LOAD_CONST               3 (',')
+             82 LOAD_ATTR                5 (NULL|self + join)
+            102 LOAD_CONST               4 ('?')
+            104 LOAD_GLOBAL              7 (NULL + len)
+            114 LOAD_FAST                2 (ids)
+            116 CALL                     1
+            124 BINARY_OP                5 (*)
+            128 CALL                     1
+            136 STORE_FAST               5 (placeholders)
+
+159         138 LOAD_FAST                4 (conn)
+            140 LOAD_ATTR                9 (NULL|self + execute)
+            160 LOAD_CONST               5 ('UPDATE ')
+            162 LOAD_FAST                1 (table_name)
+            164 FORMAT_VALUE             0
+            166 LOAD_CONST               6 (' SET Synced = 1 WHERE Id IN (')
+            168 LOAD_FAST                5 (placeholders)
+            170 FORMAT_VALUE             0
+            172 LOAD_CONST               7 (')')
+            174 BUILD_STRING             5
+            176 LOAD_FAST                2 (ids)
+            178 CALL                     2
+            186 POP_TOP
+
+160         188 LOAD_FAST                4 (conn)
+            190 LOAD_ATTR               11 (NULL|self + commit)
+            210 CALL                     0
+            218 POP_TOP
+
+162         220 LOAD_FAST                4 (conn)
+            222 LOAD_ATTR               13 (NULL|self + close)
+            242 CALL                     0
+            250 POP_TOP
+            252 RETURN_CONST             0 (None)
+        >>  254 PUSH_EXC_INFO
+            256 LOAD_FAST                4 (conn)
+            258 LOAD_ATTR               13 (NULL|self + close)
+            278 CALL                     0
+            286 POP_TOP
+            288 RERAISE                  0
+        >>  290 COPY                     3
+            292 POP_EXCEPT
+            294 RERAISE                  1
+ExceptionTable:
+  80 to 218 -> 254 [0]
+  254 to 288 -> 290 [1] lasti
+
+Disassembly of <code object cleanup_synced_data at 0x7fa580e45c50, file "local_database.py", line 164>:
+164           0 RESUME                   0
+
+166           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _connect)
+             24 CALL                     0
+             32 STORE_FAST               1 (conn)
+
+167          34 NOP
+
+168          36 LOAD_FAST                1 (conn)
+             38 LOAD_ATTR                3 (NULL|self + execute)
+             58 LOAD_CONST               1 ('DELETE FROM SessionEvents WHERE Synced = 1')
+             60 CALL                     1
+             68 POP_TOP
+
+169          70 LOAD_FAST                1 (conn)
+             72 LOAD_ATTR                3 (NULL|self + execute)
+             92 LOAD_CONST               2 ('DELETE FROM AppUsageEvents WHERE Synced = 1')
+             94 CALL                     1
+            102 POP_TOP
+
+170         104 LOAD_FAST                1 (conn)
+            106 LOAD_ATTR                3 (NULL|self + execute)
+            126 LOAD_CONST               3 ('DELETE FROM BrowserVisitEvents WHERE Synced = 1')
+            128 CALL                     1
+            136 POP_TOP
+
+171         138 LOAD_FAST                1 (conn)
+            140 LOAD_ATTR                5 (NULL|self + commit)
+            160 CALL                     0
+            168 POP_TOP
+
+174         170 LOAD_FAST                1 (conn)
+            172 LOAD_ATTR                3 (NULL|self + execute)
+            192 LOAD_CONST               4 ('VACUUM')
+            194 CALL                     1
+            202 POP_TOP
+
+176         204 LOAD_FAST                1 (conn)
+            206 LOAD_ATTR                7 (NULL|self + close)
+            226 CALL                     0
+            234 POP_TOP
+            236 RETURN_CONST             5 (None)
+        >>  238 PUSH_EXC_INFO
+            240 LOAD_FAST                1 (conn)
+            242 LOAD_ATTR                7 (NULL|self + close)
+            262 CALL                     0
+            270 POP_TOP
+            272 RERAISE                  0
+        >>  274 COPY                     3
+            276 POP_EXCEPT
+            278 RERAISE                  1
+ExceptionTable:
+  36 to 202 -> 238 [0]
+  238 to 272 -> 274 [1] lasti

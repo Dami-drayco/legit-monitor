@@ -1,0 +1,638 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('\nLegitMonitorAgent (Python edition)\n\nRun as a normal console app first to confirm it behaves correctly:\n    pip install -r requirements.txt\n    python main.py\n\nWatch the printed log lines and check legit-monitor-local.db (under\n%PROGRAMDATA%\\LegitMonitorAgent\\) with a SQLite viewer to confirm the three\ntables are filling up as expected before installing this to run\nautomatically on every hub laptop (see README.md for that step).\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 14           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (None)
+             10 IMPORT_NAME              1 (getpass)
+             12 STORE_NAME               1 (getpass)
+
+ 15          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               2 (None)
+             18 IMPORT_NAME              2 (time)
+             20 STORE_NAME               2 (time)
+
+ 16          22 LOAD_CONST               1 (0)
+             24 LOAD_CONST               2 (None)
+             26 IMPORT_NAME              3 (sys)
+             28 STORE_NAME               3 (sys)
+
+ 17          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               2 (None)
+             34 IMPORT_NAME              4 (os)
+             36 STORE_NAME               4 (os)
+
+ 18          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               3 (('datetime', 'timezone'))
+             42 IMPORT_NAME              5 (datetime)
+             44 IMPORT_FROM              5 (datetime)
+             46 STORE_NAME               5 (datetime)
+             48 IMPORT_FROM              6 (timezone)
+             50 STORE_NAME               6 (timezone)
+             52 POP_TOP
+
+ 20          54 PUSH_NULL
+             56 LOAD_NAME                7 (getattr)
+             58 LOAD_NAME                3 (sys)
+             60 LOAD_CONST               4 ('frozen')
+             62 LOAD_CONST               5 (False)
+             64 CALL                     3
+             72 POP_JUMP_IF_FALSE       42 (to 158)
+
+ 21          74 PUSH_NULL
+             76 LOAD_NAME                8 (open)
+             78 LOAD_CONST               6 ('agent_out.log')
+             80 LOAD_CONST               7 ('w')
+             82 CALL                     2
+             90 LOAD_NAME                3 (sys)
+             92 STORE_ATTR               9 (stdout)
+
+ 22         102 PUSH_NULL
+            104 LOAD_NAME                8 (open)
+            106 LOAD_CONST               8 ('agent_err.log')
+            108 LOAD_CONST               7 ('w')
+            110 CALL                     2
+            118 LOAD_NAME                3 (sys)
+            120 STORE_ATTR              10 (stderr)
+
+ 24         130 LOAD_CONST               1 (0)
+            132 LOAD_CONST               2 (None)
+            134 IMPORT_NAME             11 (traceback)
+            136 STORE_NAME              11 (traceback)
+
+ 25         138 LOAD_CONST               9 (<code object log_exception at 0x7fa580e565b0, file "main.py", line 25>)
+            140 MAKE_FUNCTION            0
+            142 STORE_NAME              12 (log_exception)
+
+ 28         144 LOAD_NAME               12 (log_exception)
+            146 LOAD_NAME                3 (sys)
+            148 STORE_ATTR              13 (excepthook)
+
+ 30     >>  158 LOAD_CONST               1 (0)
+            160 LOAD_CONST              10 (('ActiveWindowInfo', 'ActiveWindowTracker'))
+            162 IMPORT_NAME             14 (active_window_tracker)
+            164 IMPORT_FROM             15 (ActiveWindowInfo)
+            166 STORE_NAME              15 (ActiveWindowInfo)
+            168 IMPORT_FROM             16 (ActiveWindowTracker)
+            170 STORE_NAME              16 (ActiveWindowTracker)
+            172 POP_TOP
+
+ 31         174 LOAD_CONST               1 (0)
+            176 LOAD_CONST              11 (('BrowserHistoryReader',))
+            178 IMPORT_NAME             17 (browser_history_reader)
+            180 IMPORT_FROM             18 (BrowserHistoryReader)
+            182 STORE_NAME              18 (BrowserHistoryReader)
+            184 POP_TOP
+
+ 32         186 LOAD_CONST               1 (0)
+            188 LOAD_CONST              12 (('DeviceInfoService',))
+            190 IMPORT_NAME             19 (device_info)
+            192 IMPORT_FROM             20 (DeviceInfoService)
+            194 STORE_NAME              20 (DeviceInfoService)
+            196 POP_TOP
+
+ 33         198 LOAD_CONST               1 (0)
+            200 LOAD_CONST              13 (('LocalDatabaseService',))
+            202 IMPORT_NAME             21 (local_database)
+            204 IMPORT_FROM             22 (LocalDatabaseService)
+            206 STORE_NAME              22 (LocalDatabaseService)
+            208 POP_TOP
+
+ 34         210 LOAD_CONST               1 (0)
+            212 LOAD_CONST              14 (('SyncWorker',))
+            214 IMPORT_NAME             23 (sync_worker)
+            216 IMPORT_FROM             24 (SyncWorker)
+            218 STORE_NAME              24 (SyncWorker)
+            220 POP_TOP
+
+ 35         222 LOAD_CONST               1 (0)
+            224 LOAD_CONST              15 (('SessionEventType', 'SessionTracker'))
+            226 IMPORT_NAME             25 (session_tracker)
+            228 IMPORT_FROM             26 (SessionEventType)
+            230 STORE_NAME              26 (SessionEventType)
+            232 IMPORT_FROM             27 (SessionTracker)
+            234 STORE_NAME              27 (SessionTracker)
+            236 POP_TOP
+
+ 37         238 LOAD_CONST              16 (5)
+            240 STORE_NAME              28 (APP_POLLING_INTERVAL_SECONDS)
+
+ 38         242 LOAD_CONST              17 (30)
+            244 STORE_NAME              29 (BROWSER_CHECK_INTERVAL_SECONDS)
+
+ 41         246 LOAD_CONST              18 ('return')
+            248 LOAD_NAME               30 (str)
+            250 BUILD_TUPLE              2
+            252 LOAD_CONST              19 (<code object current_username at 0x7fa580f1df20, file "main.py", line 41>)
+            254 MAKE_FUNCTION            4 (annotations)
+            256 STORE_NAME              31 (current_username)
+
+ 45         258 LOAD_CONST              22 (('return', None))
+            260 LOAD_CONST              20 (<code object main at 0x3e84d590, file "main.py", line 45>)
+            262 MAKE_FUNCTION            4 (annotations)
+            264 STORE_NAME              32 (main)
+
+138         266 LOAD_NAME               33 (__name__)
+            268 LOAD_CONST              21 ('__main__')
+            270 COMPARE_OP              40 (==)
+            274 POP_JUMP_IF_FALSE        8 (to 292)
+
+139         276 PUSH_NULL
+            278 LOAD_NAME               32 (main)
+            280 CALL                     0
+            288 POP_TOP
+            290 RETURN_CONST             2 (None)
+
+138     >>  292 RETURN_CONST             2 (None)
+
+Disassembly of <code object log_exception at 0x7fa580e565b0, file "main.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_CONST               1 ('agent_crash.log')
+             14 LOAD_CONST               2 ('w')
+             16 CALL                     2
+             24 BEFORE_WITH
+             26 STORE_FAST               3 (f)
+
+ 27          28 LOAD_GLOBAL              3 (NULL + traceback)
+             38 LOAD_ATTR                4 (print_exception)
+             58 LOAD_FAST                0 (exc_type)
+             60 LOAD_FAST                1 (exc_value)
+             62 LOAD_FAST                2 (exc_traceback)
+             64 LOAD_FAST                3 (f)
+             66 KW_NAMES                 3 (('file',))
+             68 CALL                     4
+             76 POP_TOP
+
+ 26          78 LOAD_CONST               0 (None)
+             80 LOAD_CONST               0 (None)
+             82 LOAD_CONST               0 (None)
+             84 CALL                     2
+             92 POP_TOP
+             94 RETURN_CONST             0 (None)
+        >>   96 PUSH_EXC_INFO
+             98 WITH_EXCEPT_START
+            100 POP_JUMP_IF_TRUE         1 (to 104)
+            102 RERAISE                  2
+        >>  104 POP_TOP
+            106 POP_EXCEPT
+            108 POP_TOP
+            110 POP_TOP
+            112 RETURN_CONST             0 (None)
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+ExceptionTable:
+  26 to 76 -> 96 [1] lasti
+  96 to 104 -> 114 [3] lasti
+
+Disassembly of <code object current_username at 0x7fa580f1df20, file "main.py", line 41>:
+ 41           0 RESUME                   0
+
+ 42           2 LOAD_GLOBAL              1 (NULL + getpass)
+             12 LOAD_ATTR                2 (getuser)
+             32 CALL                     0
+             40 RETURN_VALUE
+
+Disassembly of <code object main at 0x3e84d590, file "main.py", line 45>:
+              0 MAKE_CELL               15 (db)
+              2 MAKE_CELL               16 (device)
+              4 MAKE_CELL               17 (session_id)
+
+ 45           6 RESUME                   0
+
+ 46           8 LOAD_GLOBAL              1 (NULL + DeviceInfoService)
+             18 CALL                     0
+             26 STORE_FAST               0 (device_service)
+
+ 47          28 LOAD_GLOBAL              3 (NULL + LocalDatabaseService)
+             38 CALL                     0
+             46 STORE_DEREF             15 (db)
+
+ 48          48 LOAD_GLOBAL              5 (NULL + ActiveWindowTracker)
+             58 CALL                     0
+             66 STORE_FAST               1 (window_tracker)
+
+ 49          68 LOAD_GLOBAL              7 (NULL + BrowserHistoryReader)
+             78 CALL                     0
+             86 STORE_FAST               2 (browser_reader)
+
+ 51          88 LOAD_FAST                0 (device_service)
+             90 LOAD_ATTR                9 (NULL|self + get_device_info)
+            110 CALL                     0
+            118 STORE_DEREF             16 (device)
+
+ 52         120 LOAD_GLOBAL             11 (NULL + print)
+
+ 53         130 LOAD_CONST               1 ('LegitMonitorAgent starting on ')
+            132 LOAD_DEREF              16 (device)
+            134 LOAD_ATTR               12 (manufacturer)
+            154 FORMAT_VALUE             0
+            156 LOAD_CONST               2 (' ')
+            158 LOAD_DEREF              16 (device)
+            160 LOAD_ATTR               14 (model)
+            180 FORMAT_VALUE             0
+            182 LOAD_CONST               3 (' (Serial: ')
+
+ 54         184 LOAD_DEREF              16 (device)
+            186 LOAD_ATTR               16 (serial_number)
+            206 FORMAT_VALUE             0
+            208 LOAD_CONST               4 (', Host: ')
+            210 LOAD_DEREF              16 (device)
+            212 LOAD_ATTR               18 (hostname)
+            232 FORMAT_VALUE             0
+            234 LOAD_CONST               5 (')')
+
+ 53         236 BUILD_STRING             9
+
+ 52         238 CALL                     1
+            246 POP_TOP
+
+ 58         248 LOAD_CONST               6 (0)
+            250 LOAD_CONST               7 (('show_lock_screen',))
+            252 IMPORT_NAME             10 (login_ui)
+            254 IMPORT_FROM             11 (show_lock_screen)
+            256 STORE_FAST               3 (show_lock_screen)
+            258 POP_TOP
+
+ 59         260 PUSH_NULL
+            262 LOAD_FAST                3 (show_lock_screen)
+            264 CALL                     0
+            272 STORE_DEREF             17 (session_id)
+
+ 61         274 LOAD_DEREF              17 (session_id)
+            276 POP_JUMP_IF_TRUE        12 (to 302)
+
+ 62         278 LOAD_GLOBAL             11 (NULL + print)
+            288 LOAD_CONST               8 ('Authentication failed or cancelled. Agent stopping.')
+            290 CALL                     1
+            298 POP_TOP
+
+ 63         300 RETURN_CONST             0 (None)
+
+ 65     >>  302 LOAD_GLOBAL             11 (NULL + print)
+            312 LOAD_CONST               9 ('Authentication successful! Tracking for Session ID: ')
+            314 LOAD_DEREF              17 (session_id)
+            316 FORMAT_VALUE             0
+            318 BUILD_STRING             2
+            320 CALL                     1
+            328 POP_TOP
+
+ 68         330 LOAD_GLOBAL             25 (NULL + SyncWorker)
+            340 CALL                     0
+            348 STORE_FAST               4 (sync_worker)
+
+ 70         350 LOAD_DEREF              15 (db)
+            352 LOAD_ATTR               27 (NULL|self + insert_session_event)
+
+ 71         372 LOAD_DEREF              17 (session_id)
+            374 LOAD_GLOBAL             29 (NULL + current_username)
+            384 CALL                     0
+            392 LOAD_GLOBAL             30 (SessionEventType)
+            402 LOAD_ATTR               32 (AGENT_START)
+            422 LOAD_ATTR               34 (value)
+            442 LOAD_GLOBAL             37 (NULL + datetime)
+            452 LOAD_ATTR               38 (now)
+            472 LOAD_GLOBAL             40 (timezone)
+            482 LOAD_ATTR               42 (utc)
+            502 CALL                     1
+            510 LOAD_DEREF              16 (device)
+
+ 70         512 CALL                     5
+            520 POP_TOP
+
+ 74         522 LOAD_GLOBAL             45 (NULL + SessionTracker)
+            532 CALL                     0
+            540 STORE_FAST               5 (session_tracker)
+
+ 75         542 LOAD_FAST                5 (session_tracker)
+            544 LOAD_ATTR               47 (NULL|self + start)
+
+ 76         564 LOAD_CLOSURE            15 (db)
+            566 LOAD_CLOSURE            16 (device)
+            568 LOAD_CLOSURE            17 (session_id)
+            570 BUILD_TUPLE              3
+            572 LOAD_CONST              10 (<code object <lambda> at 0x7fa5811a7470, file "main.py", line 76>)
+            574 MAKE_FUNCTION            8 (closure)
+
+ 75         576 CALL                     1
+            584 POP_TOP
+
+ 83         586 LOAD_FAST                4 (sync_worker)
+            588 LOAD_ATTR               47 (NULL|self + start)
+            608 CALL                     0
+            616 POP_TOP
+
+ 85         618 LOAD_CONST               0 (None)
+            620 STORE_FAST               6 (current_app)
+
+ 86         622 LOAD_CONST               0 (None)
+            624 STORE_FAST               7 (current_app_start_utc)
+
+ 87         626 LOAD_GLOBAL             36 (datetime)
+            636 LOAD_ATTR               48 (min)
+            656 LOAD_ATTR               51 (NULL|self + replace)
+            676 LOAD_GLOBAL             40 (timezone)
+            686 LOAD_ATTR               42 (utc)
+            706 KW_NAMES                11 (('tzinfo',))
+            708 CALL                     1
+            716 STORE_FAST               8 (last_browser_check_utc)
+
+ 89         718 NOP
+
+ 90         720 NOP
+
+ 91     >>  722 NOP
+
+ 92         724 LOAD_FAST                1 (window_tracker)
+            726 LOAD_ATTR               53 (NULL|self + get_active_window)
+            746 CALL                     0
+            754 STORE_FAST               9 (active)
+
+ 93         756 LOAD_FAST                9 (active)
+            758 POP_JUMP_IF_NONE       183 (to 1126)
+
+ 95         760 LOAD_FAST                6 (current_app)
+            762 LOAD_CONST               0 (None)
+            764 IS_OP                    0
+            766 COPY                     1
+            768 POP_JUMP_IF_TRUE        52 (to 874)
+            770 POP_TOP
+
+ 96         772 LOAD_FAST                6 (current_app)
+            774 LOAD_ATTR               54 (process_name)
+            794 LOAD_FAST                9 (active)
+            796 LOAD_ATTR               54 (process_name)
+            816 COMPARE_OP              55 (!=)
+
+ 95         820 COPY                     1
+            822 POP_JUMP_IF_TRUE        25 (to 874)
+            824 POP_TOP
+
+ 97         826 LOAD_FAST                6 (current_app)
+            828 LOAD_ATTR               56 (window_title)
+            848 LOAD_FAST                9 (active)
+            850 LOAD_ATTR               56 (window_title)
+            870 COMPARE_OP              55 (!=)
+
+ 94     >>  874 STORE_FAST              10 (app_changed)
+
+100         876 LOAD_FAST               10 (app_changed)
+            878 POP_JUMP_IF_FALSE      123 (to 1126)
+
+101         880 LOAD_FAST                6 (current_app)
+            882 POP_JUMP_IF_NONE        84 (to 1052)
+
+102         884 LOAD_DEREF              15 (db)
+            886 LOAD_ATTR               59 (NULL|self + insert_app_usage_event)
+
+103         906 LOAD_DEREF              17 (session_id)
+
+104         908 LOAD_GLOBAL             29 (NULL + current_username)
+            918 CALL                     0
+
+105         926 LOAD_FAST                6 (current_app)
+            928 LOAD_ATTR               54 (process_name)
+
+106         948 LOAD_FAST                6 (current_app)
+            950 LOAD_ATTR               56 (window_title)
+
+107         970 LOAD_FAST                7 (current_app_start_utc)
+
+108         972 LOAD_GLOBAL             37 (NULL + datetime)
+            982 LOAD_ATTR               38 (now)
+           1002 LOAD_GLOBAL             40 (timezone)
+           1012 LOAD_ATTR               42 (utc)
+           1032 CALL                     1
+
+109        1040 LOAD_DEREF              16 (device)
+
+102        1042 CALL                     7
+           1050 POP_TOP
+
+111     >> 1052 LOAD_FAST                9 (active)
+           1054 STORE_FAST               6 (current_app)
+
+112        1056 LOAD_GLOBAL             37 (NULL + datetime)
+           1066 LOAD_ATTR               38 (now)
+           1086 LOAD_GLOBAL             40 (timezone)
+           1096 LOAD_ATTR               42 (utc)
+           1116 CALL                     1
+           1124 STORE_FAST               7 (current_app_start_utc)
+
+114     >> 1126 LOAD_GLOBAL             37 (NULL + datetime)
+           1136 LOAD_ATTR               38 (now)
+           1156 LOAD_GLOBAL             40 (timezone)
+           1166 LOAD_ATTR               42 (utc)
+           1186 CALL                     1
+           1194 STORE_FAST              11 (now)
+
+115        1196 LOAD_FAST               11 (now)
+           1198 LOAD_FAST                8 (last_browser_check_utc)
+           1200 BINARY_OP               10 (-)
+           1204 LOAD_ATTR               61 (NULL|self + total_seconds)
+           1224 CALL                     0
+           1232 LOAD_GLOBAL             62 (BROWSER_CHECK_INTERVAL_SECONDS)
+           1242 COMPARE_OP              92 (>=)
+           1246 POP_JUMP_IF_FALSE       53 (to 1354)
+
+116        1248 LOAD_FAST                2 (browser_reader)
+           1250 LOAD_ATTR               65 (NULL|self + get_new_visits)
+           1270 LOAD_GLOBAL             29 (NULL + current_username)
+           1280 CALL                     0
+           1288 CALL                     1
+           1296 STORE_FAST              12 (new_visits)
+
+117        1298 LOAD_FAST               12 (new_visits)
+           1300 GET_ITER
+        >> 1302 FOR_ITER                21 (to 1348)
+           1306 STORE_FAST              13 (visit)
+
+118        1308 LOAD_DEREF              15 (db)
+           1310 LOAD_ATTR               67 (NULL|self + insert_browser_visit_event)
+           1330 LOAD_DEREF              17 (session_id)
+           1332 LOAD_FAST               13 (visit)
+           1334 LOAD_DEREF              16 (device)
+           1336 CALL                     3
+           1344 POP_TOP
+           1346 JUMP_BACKWARD           23 (to 1302)
+
+117     >> 1348 END_FOR
+
+119        1350 LOAD_FAST               11 (now)
+           1352 STORE_FAST               8 (last_browser_check_utc)
+
+124     >> 1354 LOAD_GLOBAL             71 (NULL + time)
+           1364 LOAD_ATTR               72 (sleep)
+           1384 LOAD_GLOBAL             74 (APP_POLLING_INTERVAL_SECONDS)
+           1394 CALL                     1
+           1402 POP_TOP
+
+ 90        1404 EXTENDED_ARG             1
+           1406 JUMP_BACKWARD          343 (to 722)
+        >> 1408 PUSH_EXC_INFO
+
+121        1410 LOAD_GLOBAL             68 (Exception)
+           1420 CHECK_EXC_MATCH
+           1422 POP_JUMP_IF_FALSE       24 (to 1472)
+           1424 STORE_FAST              14 (ex)
+
+122        1426 LOAD_GLOBAL             11 (NULL + print)
+           1436 LOAD_CONST              12 ('Error during monitoring tick: ')
+           1438 LOAD_FAST               14 (ex)
+           1440 FORMAT_VALUE             0
+           1442 BUILD_STRING             2
+           1444 CALL                     1
+           1452 POP_TOP
+           1454 POP_EXCEPT
+           1456 LOAD_CONST               0 (None)
+           1458 STORE_FAST              14 (ex)
+           1460 DELETE_FAST             14 (ex)
+           1462 JUMP_BACKWARD           55 (to 1354)
+        >> 1464 LOAD_CONST               0 (None)
+           1466 STORE_FAST              14 (ex)
+           1468 DELETE_FAST             14 (ex)
+           1470 RERAISE                  1
+
+121     >> 1472 RERAISE                  0
+        >> 1474 COPY                     3
+           1476 POP_EXCEPT
+           1478 RERAISE                  1
+        >> 1480 PUSH_EXC_INFO
+
+126        1482 LOAD_GLOBAL             76 (KeyboardInterrupt)
+           1492 CHECK_EXC_MATCH
+           1494 POP_JUMP_IF_FALSE        3 (to 1502)
+           1496 POP_TOP
+
+127        1498 POP_EXCEPT
+           1500 JUMP_FORWARD             4 (to 1510)
+
+126     >> 1502 RERAISE                  0
+        >> 1504 COPY                     3
+           1506 POP_EXCEPT
+           1508 RERAISE                  1
+
+127     >> 1510 NOP
+
+129        1512 LOAD_DEREF              15 (db)
+           1514 LOAD_ATTR               27 (NULL|self + insert_session_event)
+
+130        1534 LOAD_DEREF              17 (session_id)
+           1536 LOAD_GLOBAL             29 (NULL + current_username)
+           1546 CALL                     0
+           1554 LOAD_GLOBAL             30 (SessionEventType)
+           1564 LOAD_ATTR               78 (AGENT_STOP)
+           1584 LOAD_ATTR               34 (value)
+           1604 LOAD_GLOBAL             37 (NULL + datetime)
+           1614 LOAD_ATTR               38 (now)
+           1634 LOAD_GLOBAL             40 (timezone)
+           1644 LOAD_ATTR               42 (utc)
+           1664 CALL                     1
+           1672 LOAD_DEREF              16 (device)
+
+129        1674 CALL                     5
+           1682 POP_TOP
+
+132        1684 LOAD_FAST                5 (session_tracker)
+           1686 LOAD_ATTR               81 (NULL|self + stop)
+           1706 CALL                     0
+           1714 POP_TOP
+
+133        1716 LOAD_FAST                4 (sync_worker)
+           1718 LOAD_ATTR               83 (NULL|self + force_sync)
+           1738 CALL                     0
+           1746 POP_TOP
+
+134        1748 LOAD_FAST                4 (sync_worker)
+           1750 LOAD_ATTR               81 (NULL|self + stop)
+           1770 CALL                     0
+           1778 POP_TOP
+
+135        1780 LOAD_GLOBAL             11 (NULL + print)
+           1790 LOAD_CONST              13 ('LegitMonitorAgent stopped.')
+           1792 CALL                     1
+           1800 POP_TOP
+           1802 RETURN_CONST             0 (None)
+        >> 1804 PUSH_EXC_INFO
+
+129        1806 LOAD_DEREF              15 (db)
+           1808 LOAD_ATTR               27 (NULL|self + insert_session_event)
+
+130        1828 LOAD_DEREF              17 (session_id)
+           1830 LOAD_GLOBAL             29 (NULL + current_username)
+           1840 CALL                     0
+           1848 LOAD_GLOBAL             30 (SessionEventType)
+           1858 LOAD_ATTR               78 (AGENT_STOP)
+           1878 LOAD_ATTR               34 (value)
+           1898 LOAD_GLOBAL             37 (NULL + datetime)
+           1908 LOAD_ATTR               38 (now)
+           1928 LOAD_GLOBAL             40 (timezone)
+           1938 LOAD_ATTR               42 (utc)
+           1958 CALL                     1
+           1966 LOAD_DEREF              16 (device)
+
+129        1968 CALL                     5
+           1976 POP_TOP
+
+132        1978 LOAD_FAST                5 (session_tracker)
+           1980 LOAD_ATTR               81 (NULL|self + stop)
+           2000 CALL                     0
+           2008 POP_TOP
+
+133        2010 LOAD_FAST                4 (sync_worker)
+           2012 LOAD_ATTR               83 (NULL|self + force_sync)
+           2032 CALL                     0
+           2040 POP_TOP
+
+134        2042 LOAD_FAST                4 (sync_worker)
+           2044 LOAD_ATTR               81 (NULL|self + stop)
+           2064 CALL                     0
+           2072 POP_TOP
+
+135        2074 LOAD_GLOBAL             11 (NULL + print)
+           2084 LOAD_CONST              13 ('LegitMonitorAgent stopped.')
+           2086 CALL                     1
+           2094 POP_TOP
+           2096 RERAISE                  0
+        >> 2098 COPY                     3
+           2100 POP_EXCEPT
+           2102 RERAISE                  1
+ExceptionTable:
+  720 to 720 -> 1480 [0]
+  724 to 1352 -> 1408 [0]
+  1354 to 1406 -> 1480 [0]
+  1408 to 1424 -> 1474 [1] lasti
+  1426 to 1452 -> 1464 [1] lasti
+  1454 to 1462 -> 1480 [0]
+  1464 to 1472 -> 1474 [1] lasti
+  1474 to 1478 -> 1480 [0]
+  1480 to 1496 -> 1504 [1] lasti
+  1498 to 1500 -> 1804 [0]
+  1502 to 1502 -> 1504 [1] lasti
+  1504 to 1508 -> 1804 [0]
+  1804 to 2096 -> 2098 [1] lasti
+
+Disassembly of <code object <lambda> at 0x7fa5811a7470, file "main.py", line 76>:
+              0 COPY_FREE_VARS           3
+
+ 76           2 RESUME                   0
+              4 LOAD_DEREF               1 (db)
+              6 LOAD_ATTR                1 (NULL|self + insert_session_event)
+
+ 77          26 LOAD_DEREF               3 (session_id)
+             28 LOAD_GLOBAL              3 (NULL + current_username)
+             38 CALL                     0
+             46 LOAD_FAST                0 (evt)
+             48 LOAD_ATTR                4 (value)
+             68 LOAD_GLOBAL              7 (NULL + datetime)
+             78 LOAD_ATTR                8 (now)
+             98 LOAD_GLOBAL             10 (timezone)
+            108 LOAD_ATTR               12 (utc)
+            128 CALL                     1
+            136 LOAD_DEREF               2 (device)
+
+ 76         138 CALL                     5
+            146 RETURN_VALUE

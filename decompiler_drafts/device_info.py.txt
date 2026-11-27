@@ -1,0 +1,28 @@
+# Source Generated with Decompyle++
+# File: device_info.pyc (Python 3.12)
+
+"""
+Pulls hardware identity (serial number, brand, model, hostname) using WMI -
+the same Windows-native source the C# version used. The `wmi` package is
+just a friendly Python wrapper around the same COM API .NET's
+System.Management talks to, so the queries below map almost 1:1 to the
+original C# ManagementObjectSearcher calls.
+
+Install: pip install wmi pywin32
+"""
+import socket
+from dataclasses import dataclass
+import wmi
+DeviceInfo = <NODE:12>()
+
+class DeviceInfoService:
+    
+    def __init__(self):
+        self._cached = None
+
+    
+    def get_device_info(self = None):
+        pass
+    # WARNING: Decompyle incomplete
+
+

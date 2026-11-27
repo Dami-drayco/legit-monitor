@@ -1,0 +1,353 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("\nWindows only delivers session change notifications (logon/logoff/lock/\nunlock) to code that's actively pumping window messages - a plain background\nthread doesn't get them for free. This mirrors exactly what the C# version\ndid with a hidden WinForms message pump: we create an invisible window on\nits own dedicated thread purely to receive WM_WTSSESSION_CHANGE messages,\nand forward them out through a plain Python callback. No UI is ever shown.\n\nInstall: pip install pywin32\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 12           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (None)
+             10 IMPORT_NAME              1 (threading)
+             12 STORE_NAME               1 (threading)
+
+ 13          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('Enum',))
+             18 IMPORT_NAME              2 (enum)
+             20 IMPORT_FROM              3 (Enum)
+             22 STORE_NAME               3 (Enum)
+             24 POP_TOP
+
+ 14          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Callable',))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Callable)
+             34 STORE_NAME               5 (Callable)
+             36 POP_TOP
+
+ 16          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               2 (None)
+             42 IMPORT_NAME              6 (win32api)
+             44 STORE_NAME               6 (win32api)
+
+ 17          46 LOAD_CONST               1 (0)
+             48 LOAD_CONST               2 (None)
+             50 IMPORT_NAME              7 (win32con)
+             52 STORE_NAME               7 (win32con)
+
+ 18          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               2 (None)
+             58 IMPORT_NAME              8 (win32gui)
+             60 STORE_NAME               8 (win32gui)
+
+ 19          62 LOAD_CONST               1 (0)
+             64 LOAD_CONST               2 (None)
+             66 IMPORT_NAME              9 (win32ts)
+             68 STORE_NAME               9 (win32ts)
+
+ 21          70 LOAD_CONST               5 (689)
+             72 STORE_NAME              10 (WM_WTSSESSION_CHANGE)
+
+ 22          74 LOAD_CONST               1 (0)
+             76 STORE_NAME              11 (NOTIFY_FOR_THIS_SESSION)
+
+ 25          78 PUSH_NULL
+             80 LOAD_BUILD_CLASS
+             82 LOAD_CONST               6 (<code object SessionEventType at 0x7fa580e7bc30, file "session_tracker.py", line 25>)
+             84 MAKE_FUNCTION            0
+             86 LOAD_CONST               7 ('SessionEventType')
+             88 LOAD_NAME                3 (Enum)
+             90 CALL                     3
+             98 STORE_NAME              12 (SessionEventType)
+
+ 35         100 LOAD_CONST               8 (5)
+            102 STORE_NAME              13 (WTS_SESSION_LOGON)
+
+ 36         104 LOAD_CONST               9 (6)
+            106 STORE_NAME              14 (WTS_SESSION_LOGOFF)
+
+ 37         108 LOAD_CONST              10 (7)
+            110 STORE_NAME              15 (WTS_SESSION_LOCK)
+
+ 38         112 LOAD_CONST              11 (8)
+            114 STORE_NAME              16 (WTS_SESSION_UNLOCK)
+
+ 42         116 LOAD_NAME               13 (WTS_SESSION_LOGON)
+            118 LOAD_NAME               12 (SessionEventType)
+            120 LOAD_ATTR               34 (LOGON)
+
+ 43         140 LOAD_NAME               14 (WTS_SESSION_LOGOFF)
+            142 LOAD_NAME               12 (SessionEventType)
+            144 LOAD_ATTR               36 (LOGOFF)
+
+ 44         164 LOAD_NAME               15 (WTS_SESSION_LOCK)
+            166 LOAD_NAME               12 (SessionEventType)
+            168 LOAD_ATTR               38 (LOCK)
+
+ 45         188 LOAD_NAME               16 (WTS_SESSION_UNLOCK)
+            190 LOAD_NAME               12 (SessionEventType)
+            192 LOAD_ATTR               40 (UNLOCK)
+
+ 41         212 BUILD_MAP                4
+            214 STORE_NAME              21 (_WTS_REASON_MAP)
+
+ 49         216 PUSH_NULL
+            218 LOAD_BUILD_CLASS
+            220 LOAD_CONST              12 (<code object SessionTracker at 0x7fa580eed130, file "session_tracker.py", line 49>)
+            222 MAKE_FUNCTION            0
+            224 LOAD_CONST              13 ('SessionTracker')
+            226 CALL                     2
+            234 STORE_NAME              22 (SessionTracker)
+            236 RETURN_CONST             2 (None)
+
+Disassembly of <code object SessionEventType at 0x7fa580e7bc30, file "session_tracker.py", line 25>:
+ 25           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('SessionEventType')
+              8 STORE_NAME               2 (__qualname__)
+
+ 26          10 LOAD_CONST               1 ('Logon')
+             12 STORE_NAME               3 (LOGON)
+
+ 27          14 LOAD_CONST               2 ('Logoff')
+             16 STORE_NAME               4 (LOGOFF)
+
+ 28          18 LOAD_CONST               3 ('Lock')
+             20 STORE_NAME               5 (LOCK)
+
+ 29          22 LOAD_CONST               4 ('Unlock')
+             24 STORE_NAME               6 (UNLOCK)
+
+ 30          26 LOAD_CONST               5 ('AgentStart')
+             28 STORE_NAME               7 (AGENT_START)
+
+ 31          30 LOAD_CONST               6 ('AgentStop')
+             32 STORE_NAME               8 (AGENT_STOP)
+             34 RETURN_CONST             7 (None)
+
+Disassembly of <code object SessionTracker at 0x7fa580eed130, file "session_tracker.py", line 49>:
+ 49           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('SessionTracker')
+              8 STORE_NAME               2 (__qualname__)
+
+ 50          10 LOAD_CONST               1 (<code object __init__ at 0x7fa580e7bd20, file "session_tracker.py", line 50>)
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 55          16 LOAD_CONST               2 ('on_change')
+             18 LOAD_NAME                4 (Callable)
+             20 LOAD_NAME                5 (SessionEventType)
+             22 BUILD_LIST               1
+             24 LOAD_CONST               3 (None)
+             26 BUILD_TUPLE              2
+             28 BINARY_SUBSCR
+             32 LOAD_CONST               4 ('return')
+             34 LOAD_CONST               3 (None)
+             36 BUILD_TUPLE              4
+             38 LOAD_CONST               5 (<code object start at 0x7fa580e8c710, file "session_tracker.py", line 55>)
+             40 MAKE_FUNCTION            4 (annotations)
+             42 STORE_NAME               6 (start)
+
+ 60          44 LOAD_CONST               9 (('return', None))
+             46 LOAD_CONST               6 (<code object _run_message_pump at 0x3e8f4c40, file "session_tracker.py", line 60>)
+             48 MAKE_FUNCTION            4 (annotations)
+             50 STORE_NAME               7 (_run_message_pump)
+
+ 78          52 LOAD_CONST               7 (<code object _wnd_proc at 0x7fa580fd2eb0, file "session_tracker.py", line 78>)
+             54 MAKE_FUNCTION            0
+             56 STORE_NAME               8 (_wnd_proc)
+
+ 96          58 LOAD_CONST               9 (('return', None))
+             60 LOAD_CONST               8 (<code object stop at 0x7fa580fd7c30, file "session_tracker.py", line 96>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME               9 (stop)
+             66 RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x7fa580e7bd20, file "session_tracker.py", line 50>:
+ 50           0 RESUME                   0
+
+ 51           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_on_change)
+
+ 52          16 LOAD_CONST               0 (None)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (_thread)
+
+ 53          30 LOAD_CONST               0 (None)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (_hwnd)
+             44 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x7fa580e8c710, file "session_tracker.py", line 55>:
+ 55           0 RESUME                   0
+
+ 56           2 LOAD_FAST                1 (on_change)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_on_change)
+
+ 57          16 LOAD_GLOBAL              3 (NULL + threading)
+             26 LOAD_ATTR                4 (Thread)
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                6 (_run_message_pump)
+             68 LOAD_CONST               1 (True)
+             70 KW_NAMES                 2 (('target', 'daemon'))
+             72 CALL                     2
+             80 LOAD_FAST                0 (self)
+             82 STORE_ATTR               4 (_thread)
+
+ 58          92 LOAD_FAST                0 (self)
+             94 LOAD_ATTR                8 (_thread)
+            114 LOAD_ATTR               11 (NULL|self + start)
+            134 CALL                     0
+            142 POP_TOP
+            144 RETURN_CONST             0 (None)
+
+Disassembly of <code object _run_message_pump at 0x3e8f4c40, file "session_tracker.py", line 60>:
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_GLOBAL              1 (NULL + win32gui)
+             12 LOAD_ATTR                2 (WNDCLASS)
+             32 CALL                     0
+             40 STORE_FAST               1 (wc)
+
+ 62          42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                4 (_wnd_proc)
+             64 LOAD_FAST                1 (wc)
+             66 STORE_ATTR               3 (lpfnWndProc)
+
+ 63          76 LOAD_CONST               1 ('LegitMonitorAgentHiddenWindow')
+             78 LOAD_FAST                1 (wc)
+             80 STORE_ATTR               4 (lpszClassName)
+
+ 64          90 LOAD_GLOBAL             11 (NULL + win32api)
+            100 LOAD_ATTR               12 (GetModuleHandle)
+            120 LOAD_CONST               0 (None)
+            122 CALL                     1
+            130 LOAD_FAST                1 (wc)
+            132 STORE_ATTR               7 (hInstance)
+
+ 65         142 LOAD_GLOBAL              1 (NULL + win32gui)
+            152 LOAD_ATTR               16 (RegisterClass)
+            172 LOAD_FAST                1 (wc)
+            174 CALL                     1
+            182 STORE_FAST               2 (class_atom)
+
+ 69         184 LOAD_GLOBAL              1 (NULL + win32gui)
+            194 LOAD_ATTR               18 (CreateWindow)
+
+ 70         214 LOAD_FAST                2 (class_atom)
+            216 LOAD_CONST               1 ('LegitMonitorAgentHiddenWindow')
+            218 LOAD_CONST               2 (0)
+            220 LOAD_CONST               2 (0)
+            222 LOAD_CONST               2 (0)
+            224 LOAD_CONST               2 (0)
+            226 LOAD_CONST               2 (0)
+
+ 71         228 LOAD_CONST               2 (0)
+            230 LOAD_CONST               2 (0)
+            232 LOAD_FAST                1 (wc)
+            234 LOAD_ATTR               14 (hInstance)
+            254 LOAD_CONST               0 (None)
+
+ 69         256 CALL                    11
+            264 LOAD_FAST                0 (self)
+            266 STORE_ATTR              10 (_hwnd)
+
+ 74         276 LOAD_GLOBAL             23 (NULL + win32ts)
+            286 LOAD_ATTR               24 (WTSRegisterSessionNotification)
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               20 (_hwnd)
+            328 LOAD_GLOBAL             26 (NOTIFY_FOR_THIS_SESSION)
+            338 CALL                     2
+            346 POP_TOP
+
+ 76         348 LOAD_GLOBAL              1 (NULL + win32gui)
+            358 LOAD_ATTR               28 (PumpMessages)
+            378 CALL                     0
+            386 POP_TOP
+            388 RETURN_CONST             0 (None)
+
+Disassembly of <code object _wnd_proc at 0x7fa580fd2eb0, file "session_tracker.py", line 78>:
+ 78           0 RESUME                   0
+
+ 79           2 LOAD_FAST                2 (msg)
+              4 LOAD_GLOBAL              0 (win32con)
+             14 LOAD_ATTR                2 (WM_QUERYENDSESSION)
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       44 (to 128)
+
+ 83          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                4 (_on_change)
+             62 POP_JUMP_IF_NONE        31 (to 126)
+
+ 84          64 LOAD_FAST                0 (self)
+             66 LOAD_ATTR                5 (NULL|self + _on_change)
+             86 LOAD_GLOBAL              6 (SessionEventType)
+             96 LOAD_ATTR                8 (LOGOFF)
+            116 CALL                     1
+            124 POP_TOP
+
+ 86     >>  126 RETURN_CONST             1 (1)
+
+ 88     >>  128 LOAD_FAST                2 (msg)
+            130 LOAD_GLOBAL             10 (WM_WTSSESSION_CHANGE)
+            140 COMPARE_OP              40 (==)
+            144 POP_JUMP_IF_FALSE       53 (to 252)
+
+ 89         146 LOAD_GLOBAL             12 (_WTS_REASON_MAP)
+            156 LOAD_ATTR               15 (NULL|self + get)
+            176 LOAD_FAST                3 (wparam)
+            178 CALL                     1
+            186 STORE_FAST               5 (event_type)
+
+ 90         188 LOAD_FAST                5 (event_type)
+            190 POP_JUMP_IF_NONE        29 (to 250)
+            192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR                4 (_on_change)
+            214 POP_JUMP_IF_NONE        17 (to 250)
+
+ 91         216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                5 (NULL|self + _on_change)
+            238 LOAD_FAST                5 (event_type)
+            240 CALL                     1
+            248 POP_TOP
+
+ 92     >>  250 RETURN_CONST             2 (0)
+
+ 94     >>  252 LOAD_GLOBAL             17 (NULL + win32gui)
+            262 LOAD_ATTR               18 (DefWindowProc)
+            282 LOAD_FAST                1 (hwnd)
+            284 LOAD_FAST                2 (msg)
+            286 LOAD_FAST                3 (wparam)
+            288 LOAD_FAST                4 (lparam)
+            290 CALL                     4
+            298 RETURN_VALUE
+
+Disassembly of <code object stop at 0x7fa580fd7c30, file "session_tracker.py", line 96>:
+ 96           0 RESUME                   0
+
+ 97           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_hwnd)
+             24 POP_JUMP_IF_FALSE       80 (to 186)
+
+ 98          26 LOAD_GLOBAL              3 (NULL + win32ts)
+             36 LOAD_ATTR                4 (WTSUnRegisterSessionNotification)
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                0 (_hwnd)
+             78 CALL                     1
+             86 POP_TOP
+
+ 99          88 LOAD_GLOBAL              7 (NULL + win32api)
+             98 LOAD_ATTR                8 (PostMessage)
+            118 LOAD_FAST                0 (self)
+            120 LOAD_ATTR                0 (_hwnd)
+            140 LOAD_GLOBAL             10 (win32con)
+            150 LOAD_ATTR               12 (WM_QUIT)
+            170 LOAD_CONST               1 (0)
+            172 LOAD_CONST               1 (0)
+            174 CALL                     4
+            182 POP_TOP
+            184 RETURN_CONST             0 (None)
+
+ 97     >>  186 RETURN_CONST             0 (None)

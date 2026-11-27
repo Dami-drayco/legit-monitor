@@ -1,0 +1,2 @@
+Unsupported Node type: 12
+Unsupported opcode: POP_JUMP_IF_NONE (239)

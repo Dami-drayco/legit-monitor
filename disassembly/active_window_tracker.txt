@@ -1,0 +1,149 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('\nReads which app is currently focused ("foreground window"), using the same\nstandard Win32 APIs the C# version P/Invoked directly - pywin32 just gives\nus friendly wrappers for them. Only reports the app name and window title\ntext (e.g. "chrome.exe" / "Gmail - Inbox") - never keystrokes, never screen\ncontents.\n\nInstall: pip install pywin32\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 11           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('dataclass',))
+             10 IMPORT_NAME              1 (dataclasses)
+             12 IMPORT_FROM              2 (dataclass)
+             14 STORE_NAME               2 (dataclass)
+             16 POP_TOP
+
+ 13          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (psutil)
+             24 STORE_NAME               3 (psutil)
+
+ 14          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (win32gui)
+             32 STORE_NAME               4 (win32gui)
+
+ 15          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (win32process)
+             40 STORE_NAME               5 (win32process)
+
+ 18          42 LOAD_NAME                2 (dataclass)
+
+ 19          44 PUSH_NULL
+             46 LOAD_BUILD_CLASS
+             48 LOAD_CONST               4 (<code object ActiveWindowInfo at 0x7fa580e7b1e0, file "active_window_tracker.py", line 18>)
+             50 MAKE_FUNCTION            0
+             52 LOAD_CONST               5 ('ActiveWindowInfo')
+             54 CALL                     2
+
+ 18          62 CALL                     0
+
+ 19          70 STORE_NAME               6 (ActiveWindowInfo)
+
+ 24          72 PUSH_NULL
+             74 LOAD_BUILD_CLASS
+             76 LOAD_CONST               6 (<code object ActiveWindowTracker at 0x7fa580cf0030, file "active_window_tracker.py", line 24>)
+             78 MAKE_FUNCTION            0
+             80 LOAD_CONST               7 ('ActiveWindowTracker')
+             82 CALL                     2
+             90 STORE_NAME               7 (ActiveWindowTracker)
+             92 RETURN_CONST             3 (None)
+
+Disassembly of <code object ActiveWindowInfo at 0x7fa580e7b1e0, file "active_window_tracker.py", line 18>:
+ 18           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ActiveWindowInfo')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 20          12 LOAD_NAME                3 (str)
+             14 LOAD_NAME                4 (__annotations__)
+             16 LOAD_CONST               1 ('process_name')
+             18 STORE_SUBSCR
+
+ 21          22 LOAD_NAME                3 (str)
+             24 LOAD_NAME                4 (__annotations__)
+             26 LOAD_CONST               2 ('window_title')
+             28 STORE_SUBSCR
+             32 RETURN_CONST             3 (None)
+
+Disassembly of <code object ActiveWindowTracker at 0x7fa580cf0030, file "active_window_tracker.py", line 24>:
+ 24           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ActiveWindowTracker')
+              8 STORE_NAME               2 (__qualname__)
+
+ 25          10 LOAD_CONST               1 ('return')
+             12 LOAD_NAME                3 (ActiveWindowInfo)
+             14 LOAD_CONST               2 (None)
+             16 BINARY_OP                7 (|)
+             20 BUILD_TUPLE              2
+             22 LOAD_CONST               3 (<code object get_active_window at 0x7fa5810fb690, file "active_window_tracker.py", line 25>)
+             24 MAKE_FUNCTION            4 (annotations)
+             26 STORE_NAME               4 (get_active_window)
+             28 RETURN_CONST             2 (None)
+
+Disassembly of <code object get_active_window at 0x7fa5810fb690, file "active_window_tracker.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + win32gui)
+             12 LOAD_ATTR                2 (GetForegroundWindow)
+             32 CALL                     0
+             40 STORE_FAST               1 (hwnd)
+
+ 27          42 LOAD_FAST                1 (hwnd)
+             44 POP_JUMP_IF_TRUE         1 (to 48)
+
+ 28          46 RETURN_CONST             0 (None)
+
+ 30     >>   48 LOAD_GLOBAL              1 (NULL + win32gui)
+             58 LOAD_ATTR                4 (GetWindowText)
+             78 LOAD_FAST                1 (hwnd)
+             80 CALL                     1
+             88 STORE_FAST               2 (title)
+
+ 32          90 LOAD_CONST               1 ('Unknown')
+             92 STORE_FAST               3 (process_name)
+
+ 33          94 NOP
+
+ 34          96 LOAD_GLOBAL              7 (NULL + win32process)
+            106 LOAD_ATTR                8 (GetWindowThreadProcessId)
+            126 LOAD_FAST                1 (hwnd)
+            128 CALL                     1
+            136 UNPACK_SEQUENCE          2
+            140 STORE_FAST               4 (_)
+            142 STORE_FAST               5 (pid)
+
+ 35         144 LOAD_GLOBAL             11 (NULL + psutil)
+            154 LOAD_ATTR               12 (Process)
+            174 LOAD_FAST                5 (pid)
+            176 CALL                     1
+            184 LOAD_ATTR               15 (NULL|self + name)
+            204 CALL                     0
+            212 STORE_FAST               3 (process_name)
+
+ 40     >>  214 LOAD_GLOBAL             19 (NULL + ActiveWindowInfo)
+            224 LOAD_FAST                3 (process_name)
+            226 LOAD_FAST                2 (title)
+            228 KW_NAMES                 2 (('process_name', 'window_title'))
+            230 CALL                     2
+            238 RETURN_VALUE
+        >>  240 PUSH_EXC_INFO
+
+ 36         242 LOAD_GLOBAL             16 (Exception)
+            252 CHECK_EXC_MATCH
+            254 POP_JUMP_IF_FALSE        3 (to 262)
+            256 POP_TOP
+
+ 38         258 POP_EXCEPT
+            260 JUMP_BACKWARD           24 (to 214)
+
+ 36     >>  262 RERAISE                  0
+        >>  264 COPY                     3
+            266 POP_EXCEPT
+            268 RERAISE                  1
+ExceptionTable:
+  96 to 212 -> 240 [0]
+  240 to 256 -> 264 [1] lasti
+  262 to 262 -> 264 [1] lasti

@@ -1,0 +1,55 @@
+# Source Generated with Decompyle++
+# File: main.pyc (Python 3.12)
+
+'''
+LegitMonitorAgent (Python edition)
+
+Run as a normal console app first to confirm it behaves correctly:
+    pip install -r requirements.txt
+    python main.py
+
+Watch the printed log lines and check legit-monitor-local.db (under
+%PROGRAMDATA%\\LegitMonitorAgent\\) with a SQLite viewer to confirm the three
+tables are filling up as expected before installing this to run
+automatically on every hub laptop (see README.md for that step).
+'''
+import getpass
+import time
+import sys
+import os
+from datetime import datetime, timezone
+if getattr(sys, 'frozen', False):
+    sys.stdout = open('agent_out.log', 'w')
+    sys.stderr = open('agent_err.log', 'w')
+    import traceback
+    
+    def log_exception(exc_type, exc_value, exc_traceback):
+        f = open('agent_crash.log', 'w')
+        traceback.print_exception(exc_type, exc_value, exc_traceback, file = f)
+        None(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    sys.excepthook = log_exception
+from active_window_tracker import ActiveWindowInfo, ActiveWindowTracker
+from browser_history_reader import BrowserHistoryReader
+from device_info import DeviceInfoService
+from local_database import LocalDatabaseService
+from sync_worker import SyncWorker
+from session_tracker import SessionEventType, SessionTracker
+APP_POLLING_INTERVAL_SECONDS = 5
+BROWSER_CHECK_INTERVAL_SECONDS = 30
+
+def current_username():
+    return getpass.getuser()
+
+
+def main():
+    pass
+# WARNING: Decompyle incomplete
+
+if __name__ == '__main__':
+    main()
+    return None

@@ -1,0 +1,124 @@
+# Source Generated with Decompyle++
+# File: local_database.pyc (Python 3.12)
+
+"""
+Every write here lands in a local SQLite file first - this is what keeps the
+agent working even if the laptop has no internet at that moment. A separate
+sync process (built when the central portal's bridge/API exists) will read
+the Synced = 0 rows, push them to the API, and mark them synced.
+"""
+import os
+import sqlite3
+from datetime import datetime
+from device_info import DeviceInfo
+
+class LocalDatabaseService:
+    
+    def __init__(self = None, db_filename = None):
+        db_dir = os.path.join(os.environ.get('PROGRAMDATA', 'C:\\ProgramData'), 'LegitMonitorAgent')
+        os.makedirs(db_dir, exist_ok = True)
+        self._db_path = os.path.join(db_dir, db_filename)
+        self._initialize()
+
+    
+    def _connect(self = None):
+        return sqlite3.connect(self._db_path)
+
+    
+    def _initialize(self = None):
+        conn = self._connect()
+        
+        try:
+            conn.executescript('\n                CREATE TABLE IF NOT EXISTS SessionEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    EventType TEXT NOT NULL,\n                    EventTimeUtc TEXT NOT NULL,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE TABLE IF NOT EXISTS AppUsageEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    AppName TEXT NOT NULL,\n                    WindowTitle TEXT NOT NULL,\n                    StartTimeUtc TEXT NOT NULL,\n                    EndTimeUtc TEXT,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE TABLE IF NOT EXISTS BrowserVisitEvents (\n                    Id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    SessionId INTEGER NOT NULL,\n                    DeviceSerial TEXT NOT NULL,\n                    DeviceBrand TEXT NOT NULL,\n                    DeviceModel TEXT NOT NULL,\n                    Hostname TEXT NOT NULL,\n                    Username TEXT NOT NULL,\n                    Browser TEXT NOT NULL,\n                    Url TEXT NOT NULL,\n                    Domain TEXT NOT NULL,\n                    Title TEXT NOT NULL,\n                    VisitTimeUtc TEXT NOT NULL,\n                    Synced INTEGER NOT NULL DEFAULT 0\n                );\n\n                CREATE INDEX IF NOT EXISTS idx_browser_visittime ON BrowserVisitEvents(VisitTimeUtc);\n                ')
+            conn.commit()
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+    
+    def insert_session_event(self, session_id, username = None, event_type = None, event_time_utc = None, device = ('session_id', int, 'username', str, 'event_type', str, 'event_time_utc', datetime, 'device', DeviceInfo, 'return', None)):
+        conn = self._connect()
+        
+        try:
+            conn.execute('\n                INSERT INTO SessionEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, EventType, EventTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?)\n                ', (session_id, device.serial_number, device.manufacturer, device.model, device.hostname, username, event_type, event_time_utc.isoformat()))
+            conn.commit()
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+    
+    def insert_app_usage_event(self, session_id, username, app_name, window_title = None, start_time_utc = None, end_time_utc = None, device = ('session_id', int, 'username', str, 'app_name', str, 'window_title', str, 'start_time_utc', datetime, 'end_time_utc', datetime | None, 'device', DeviceInfo, 'return', None)):
+        conn = self._connect()
+        
+        try:
+            conn.execute('\n                INSERT INTO AppUsageEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, AppName, WindowTitle, StartTimeUtc, EndTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n                ', (session_id, device.serial_number, device.manufacturer, device.model, device.hostname, username, app_name, window_title, start_time_utc.isoformat(), end_time_utc.isoformat() if end_time_utc else None))
+            conn.commit()
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+    
+    def insert_browser_visit_event(self = None, session_id = None, visit = None, device = ('session_id', int, 'device', DeviceInfo, 'return', None)):
+        conn = self._connect()
+        
+        try:
+            conn.execute('\n                INSERT INTO BrowserVisitEvents\n                    (SessionId, DeviceSerial, DeviceBrand, DeviceModel, Hostname, Username, Browser, Url, Domain, Title, VisitTimeUtc)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n                ', (session_id, device.serial_number, device.manufacturer, device.model, device.hostname, visit.username, visit.browser, visit.url, visit.domain, visit.title, visit.visit_time_utc.isoformat()))
+            conn.commit()
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+    
+    def get_unsynced_data(self = None):
+        conn = self._connect()
+        conn.row_factory = sqlite3.Row
+    # WARNING: Decompyle incomplete
+
+    
+    def mark_as_synced(self = None, table_name = None, ids = None):
+        if not ids:
+            return None
+        allowed_tables = {
+            'SessionEvents',
+            'AppUsageEvents',
+            'BrowserVisitEvents'}
+        if table_name not in allowed_tables:
+            raise ValueError('Invalid table name')
+        conn = self._connect()
+        
+        try:
+            placeholders = ','.join('?' * len(ids))
+            conn.execute(f'''UPDATE {table_name} SET Synced = 1 WHERE Id IN ({placeholders})''', ids)
+            conn.commit()
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+    
+    def cleanup_synced_data(self = None):
+        '''Deletes all rows that have already been synced to the portal to free up space.'''
+        conn = self._connect()
+        
+        try:
+            conn.execute('DELETE FROM SessionEvents WHERE Synced = 1')
+            conn.execute('DELETE FROM AppUsageEvents WHERE Synced = 1')
+            conn.execute('DELETE FROM BrowserVisitEvents WHERE Synced = 1')
+            conn.commit()
+            conn.execute('VACUUM')
+            conn.close()
+            return None
+        except:
+            conn.close()
+
+
+

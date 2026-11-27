@@ -1,0 +1,6 @@
+Warning: Stack history is not empty!
+Warning: block stack is not empty!
+Warning: Stack history is not empty!
+Warning: block stack is not empty!
+Something TERRIBLE happened!
+Unsupported opcode: MAKE_CELL (225)

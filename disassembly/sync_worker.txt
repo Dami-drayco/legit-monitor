@@ -1,0 +1,393 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (None)
+              6 IMPORT_NAME              0 (time)
+              8 STORE_NAME               0 (time)
+
+  2          10 LOAD_CONST               0 (0)
+             12 LOAD_CONST               1 (None)
+             14 IMPORT_NAME              1 (requests)
+             16 STORE_NAME               1 (requests)
+
+  3          18 LOAD_CONST               0 (0)
+             20 LOAD_CONST               1 (None)
+             22 IMPORT_NAME              2 (threading)
+             24 STORE_NAME               2 (threading)
+
+  4          26 LOAD_CONST               0 (0)
+             28 LOAD_CONST               2 (('LocalDatabaseService',))
+             30 IMPORT_NAME              3 (local_database)
+             32 IMPORT_FROM              4 (LocalDatabaseService)
+             34 STORE_NAME               4 (LocalDatabaseService)
+             36 POP_TOP
+
+  5          38 LOAD_CONST               0 (0)
+             40 LOAD_CONST               3 (('DeviceInfoService',))
+             42 IMPORT_NAME              5 (device_info)
+             44 IMPORT_FROM              6 (DeviceInfoService)
+             46 STORE_NAME               6 (DeviceInfoService)
+             48 POP_TOP
+
+  7          50 LOAD_CONST               4 ('https://legit-monitor-legitrentalportal.vercel.app/api/agent/sync')
+             52 STORE_NAME               7 (PORTAL_SYNC_URL)
+
+  8          54 LOAD_CONST               5 (60)
+             56 STORE_NAME               8 (SYNC_INTERVAL_SECONDS)
+
+ 10          58 PUSH_NULL
+             60 LOAD_BUILD_CLASS
+             62 LOAD_CONST               6 (<code object SyncWorker at 0x7fa580e7be10, file "sync_worker.py", line 10>)
+             64 MAKE_FUNCTION            0
+             66 LOAD_CONST               7 ('SyncWorker')
+             68 CALL                     2
+             76 STORE_NAME               9 (SyncWorker)
+             78 RETURN_CONST             1 (None)
+
+Disassembly of <code object SyncWorker at 0x7fa580e7be10, file "sync_worker.py", line 10>:
+ 10           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('SyncWorker')
+              8 STORE_NAME               2 (__qualname__)
+
+ 11          10 LOAD_CONST               1 (<code object __init__ at 0x7fa580e42790, file "sync_worker.py", line 11>)
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 16          16 LOAD_CONST               2 (<code object start at 0x7fa580e8cc90, file "sync_worker.py", line 16>)
+             18 MAKE_FUNCTION            0
+             20 STORE_NAME               4 (start)
+
+ 21          22 LOAD_CONST               3 (<code object stop at 0x7fa580e63b30, file "sync_worker.py", line 21>)
+             24 MAKE_FUNCTION            0
+             26 STORE_NAME               5 (stop)
+
+ 24          28 LOAD_CONST               4 (<code object force_sync at 0x3e918000, file "sync_worker.py", line 24>)
+             30 MAKE_FUNCTION            0
+             32 STORE_NAME               6 (force_sync)
+
+ 59          34 LOAD_CONST               5 (<code object _run_loop at 0x7fa581014800, file "sync_worker.py", line 59>)
+             36 MAKE_FUNCTION            0
+             38 STORE_NAME               7 (_run_loop)
+             40 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x7fa580e42790, file "sync_worker.py", line 11>:
+ 11           0 RESUME                   0
+
+ 12           2 LOAD_GLOBAL              1 (NULL + LocalDatabaseService)
+             12 CALL                     0
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               1 (db)
+
+ 13          32 LOAD_GLOBAL              5 (NULL + DeviceInfoService)
+             42 CALL                     0
+             50 LOAD_ATTR                7 (NULL|self + get_device_info)
+             70 CALL                     0
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               4 (device)
+
+ 14          90 LOAD_GLOBAL             11 (NULL + threading)
+            100 LOAD_ATTR               12 (Event)
+            120 CALL                     0
+            128 LOAD_FAST                0 (self)
+            130 STORE_ATTR               7 (_stop_event)
+            140 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x7fa580e8cc90, file "sync_worker.py", line 16>:
+ 16           0 RESUME                   0
+
+ 17           2 LOAD_GLOBAL              1 (NULL + threading)
+             12 LOAD_ATTR                2 (Thread)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (_run_loop)
+             54 LOAD_CONST               1 (True)
+             56 KW_NAMES                 2 (('target', 'daemon'))
+             58 CALL                     2
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               3 (_thread)
+
+ 18          78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                6 (_thread)
+            100 LOAD_ATTR                9 (NULL|self + start)
+            120 CALL                     0
+            128 POP_TOP
+
+ 19         130 LOAD_GLOBAL             11 (NULL + print)
+            140 LOAD_CONST               3 ('SyncWorker started.')
+            142 CALL                     1
+            150 POP_TOP
+            152 RETURN_CONST             0 (None)
+
+Disassembly of <code object stop at 0x7fa580e63b30, file "sync_worker.py", line 21>:
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_stop_event)
+             24 LOAD_ATTR                3 (NULL|self + set)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+Disassembly of <code object force_sync at 0x3e918000, file "sync_worker.py", line 24>:
+ 24           0 RESUME                   0
+
+ 25           2 NOP
+
+ 26           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (db)
+             26 LOAD_ATTR                3 (NULL|self + get_unsynced_data)
+             46 CALL                     0
+             54 STORE_FAST               1 (data)
+
+ 28          56 LOAD_GLOBAL              5 (NULL + len)
+             66 LOAD_FAST                1 (data)
+             68 LOAD_CONST               1 ('session_events')
+             70 BINARY_SUBSCR
+             74 CALL                     1
+             82 LOAD_CONST               2 (0)
+             84 COMPARE_OP              68 (>)
+             88 COPY                     1
+             90 POP_JUMP_IF_TRUE        36 (to 164)
+             92 POP_TOP
+
+ 29          94 LOAD_GLOBAL              5 (NULL + len)
+            104 LOAD_FAST                1 (data)
+            106 LOAD_CONST               3 ('app_usage_events')
+            108 BINARY_SUBSCR
+            112 CALL                     1
+            120 LOAD_CONST               2 (0)
+            122 COMPARE_OP              68 (>)
+
+ 28         126 COPY                     1
+            128 POP_JUMP_IF_TRUE        17 (to 164)
+            130 POP_TOP
+
+ 30         132 LOAD_GLOBAL              5 (NULL + len)
+            142 LOAD_FAST                1 (data)
+            144 LOAD_CONST               4 ('browser_visit_events')
+            146 BINARY_SUBSCR
+            150 CALL                     1
+            158 LOAD_CONST               2 (0)
+            160 COMPARE_OP              68 (>)
+
+ 28     >>  164 STORE_FAST               2 (has_data)
+
+ 32         166 LOAD_FAST                2 (has_data)
+            168 EXTENDED_ARG             1
+            170 POP_JUMP_IF_FALSE      345 (to 862)
+
+ 33         172 LOAD_GLOBAL              7 (NULL + requests)
+            182 LOAD_ATTR                8 (post)
+            202 LOAD_GLOBAL             10 (PORTAL_SYNC_URL)
+            212 LOAD_FAST                1 (data)
+            214 LOAD_CONST               5 (10)
+            216 KW_NAMES                 6 (('json', 'timeout'))
+            218 CALL                     3
+            226 STORE_FAST               3 (response)
+
+ 35         228 LOAD_FAST                3 (response)
+            230 LOAD_ATTR               12 (status_code)
+            250 LOAD_CONST               7 (200)
+            252 COMPARE_OP              40 (==)
+            256 EXTENDED_ARG             1
+            258 POP_JUMP_IF_FALSE      276 (to 812)
+
+ 36         260 LOAD_FAST                3 (response)
+            262 LOAD_ATTR               15 (NULL|self + json)
+            282 CALL                     0
+            290 STORE_FAST               4 (result)
+
+ 37         292 LOAD_FAST                4 (result)
+            294 LOAD_ATTR               17 (NULL|self + get)
+            314 LOAD_CONST               8 ('success')
+            316 CALL                     1
+            324 POP_JUMP_IF_FALSE      213 (to 752)
+
+ 38         326 LOAD_FAST                4 (result)
+            328 LOAD_ATTR               17 (NULL|self + get)
+            348 LOAD_CONST               9 ('synced_session_events')
+            350 BUILD_LIST               0
+            352 CALL                     2
+            360 STORE_FAST               5 (synced_session_ids)
+
+ 39         362 LOAD_FAST                4 (result)
+            364 LOAD_ATTR               17 (NULL|self + get)
+            384 LOAD_CONST              10 ('synced_app_usage_events')
+            386 BUILD_LIST               0
+            388 CALL                     2
+            396 STORE_FAST               6 (synced_app_ids)
+
+ 40         398 LOAD_FAST                4 (result)
+            400 LOAD_ATTR               17 (NULL|self + get)
+            420 LOAD_CONST              11 ('synced_browser_visit_events')
+            422 BUILD_LIST               0
+            424 CALL                     2
+            432 STORE_FAST               7 (synced_browser_ids)
+
+ 42         434 LOAD_FAST                0 (self)
+            436 LOAD_ATTR                0 (db)
+            456 LOAD_ATTR               19 (NULL|self + mark_as_synced)
+            476 LOAD_CONST              12 ('SessionEvents')
+            478 LOAD_FAST                5 (synced_session_ids)
+            480 CALL                     2
+            488 POP_TOP
+
+ 43         490 LOAD_FAST                0 (self)
+            492 LOAD_ATTR                0 (db)
+            512 LOAD_ATTR               19 (NULL|self + mark_as_synced)
+            532 LOAD_CONST              13 ('AppUsageEvents')
+            534 LOAD_FAST                6 (synced_app_ids)
+            536 CALL                     2
+            544 POP_TOP
+
+ 44         546 LOAD_FAST                0 (self)
+            548 LOAD_ATTR                0 (db)
+            568 LOAD_ATTR               19 (NULL|self + mark_as_synced)
+            588 LOAD_CONST              14 ('BrowserVisitEvents')
+            590 LOAD_FAST                7 (synced_browser_ids)
+            592 CALL                     2
+            600 POP_TOP
+
+ 46         602 LOAD_FAST                0 (self)
+            604 LOAD_ATTR                0 (db)
+            624 LOAD_ATTR               21 (NULL|self + cleanup_synced_data)
+            644 CALL                     0
+            652 POP_TOP
+
+ 48         654 LOAD_GLOBAL             23 (NULL + print)
+            664 LOAD_CONST              15 ('Sync successful & Local cleanup complete. Synced ')
+            666 LOAD_GLOBAL              5 (NULL + len)
+            676 LOAD_FAST                5 (synced_session_ids)
+            678 CALL                     1
+            686 FORMAT_VALUE             0
+            688 LOAD_CONST              16 (' session events, ')
+            690 LOAD_GLOBAL              5 (NULL + len)
+            700 LOAD_FAST                6 (synced_app_ids)
+            702 CALL                     1
+            710 FORMAT_VALUE             0
+            712 LOAD_CONST              17 (' app events, ')
+            714 LOAD_GLOBAL              5 (NULL + len)
+            724 LOAD_FAST                7 (synced_browser_ids)
+            726 CALL                     1
+            734 FORMAT_VALUE             0
+            736 LOAD_CONST              18 (' browser events.')
+            738 BUILD_STRING             7
+            740 CALL                     1
+            748 POP_TOP
+            750 RETURN_CONST             0 (None)
+
+ 50     >>  752 LOAD_GLOBAL             23 (NULL + print)
+            762 LOAD_CONST              19 ('Sync failed: ')
+            764 LOAD_FAST                4 (result)
+            766 LOAD_ATTR               17 (NULL|self + get)
+            786 LOAD_CONST              20 ('error')
+            788 CALL                     1
+            796 FORMAT_VALUE             0
+            798 BUILD_STRING             2
+            800 CALL                     1
+            808 POP_TOP
+            810 RETURN_CONST             0 (None)
+
+ 52     >>  812 LOAD_GLOBAL             23 (NULL + print)
+            822 LOAD_CONST              21 ('Sync failed with HTTP ')
+            824 LOAD_FAST                3 (response)
+            826 LOAD_ATTR               12 (status_code)
+            846 FORMAT_VALUE             0
+            848 BUILD_STRING             2
+            850 CALL                     1
+            858 POP_TOP
+            860 RETURN_CONST             0 (None)
+
+ 32     >>  862 RETURN_CONST             0 (None)
+        >>  864 PUSH_EXC_INFO
+
+ 54         866 LOAD_GLOBAL              6 (requests)
+            876 LOAD_ATTR               24 (exceptions)
+            896 LOAD_ATTR               26 (RequestException)
+            916 CHECK_EXC_MATCH
+            918 POP_JUMP_IF_FALSE       24 (to 968)
+            920 STORE_FAST               8 (e)
+
+ 55         922 LOAD_GLOBAL             23 (NULL + print)
+            932 LOAD_CONST              22 ('SyncWorker: Could not reach portal. Details: ')
+            934 LOAD_FAST                8 (e)
+            936 FORMAT_VALUE             0
+            938 BUILD_STRING             2
+            940 CALL                     1
+            948 POP_TOP
+            950 POP_EXCEPT
+            952 LOAD_CONST               0 (None)
+            954 STORE_FAST               8 (e)
+            956 DELETE_FAST              8 (e)
+            958 RETURN_CONST             0 (None)
+        >>  960 LOAD_CONST               0 (None)
+            962 STORE_FAST               8 (e)
+            964 DELETE_FAST              8 (e)
+            966 RERAISE                  1
+
+ 56     >>  968 LOAD_GLOBAL             28 (Exception)
+            978 CHECK_EXC_MATCH
+            980 POP_JUMP_IF_FALSE       24 (to 1030)
+            982 STORE_FAST               8 (e)
+
+ 57         984 LOAD_GLOBAL             23 (NULL + print)
+            994 LOAD_CONST              23 ('SyncWorker error during sync: ')
+            996 LOAD_FAST                8 (e)
+            998 FORMAT_VALUE             0
+           1000 BUILD_STRING             2
+           1002 CALL                     1
+           1010 POP_TOP
+           1012 POP_EXCEPT
+           1014 LOAD_CONST               0 (None)
+           1016 STORE_FAST               8 (e)
+           1018 DELETE_FAST              8 (e)
+           1020 RETURN_CONST             0 (None)
+        >> 1022 LOAD_CONST               0 (None)
+           1024 STORE_FAST               8 (e)
+           1026 DELETE_FAST              8 (e)
+           1028 RERAISE                  1
+
+ 56     >> 1030 RERAISE                  0
+        >> 1032 COPY                     3
+           1034 POP_EXCEPT
+           1036 RERAISE                  1
+ExceptionTable:
+  4 to 748 -> 864 [0]
+  752 to 808 -> 864 [0]
+  812 to 858 -> 864 [0]
+  864 to 920 -> 1032 [1] lasti
+  922 to 948 -> 960 [1] lasti
+  960 to 982 -> 1032 [1] lasti
+  984 to 1010 -> 1022 [1] lasti
+  1022 to 1030 -> 1032 [1] lasti
+
+Disassembly of <code object _run_loop at 0x7fa581014800, file "sync_worker.py", line 59>:
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_stop_event)
+             24 LOAD_ATTR                3 (NULL|self + is_set)
+             44 CALL                     0
+             52 POP_JUMP_IF_TRUE        75 (to 204)
+
+ 61     >>   54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                5 (NULL|self + force_sync)
+             76 CALL                     0
+             84 POP_TOP
+
+ 63          86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                0 (_stop_event)
+            108 LOAD_ATTR                7 (NULL|self + wait)
+            128 LOAD_GLOBAL              8 (SYNC_INTERVAL_SECONDS)
+            138 CALL                     1
+            146 POP_TOP
+
+ 60         148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR                0 (_stop_event)
+            170 LOAD_ATTR                3 (NULL|self + is_set)
+            190 CALL                     0
+            198 POP_JUMP_IF_TRUE         1 (to 202)
+            200 JUMP_BACKWARD           74 (to 54)
+        >>  202 RETURN_CONST             0 (None)
+        >>  204 RETURN_CONST             0 (None)
