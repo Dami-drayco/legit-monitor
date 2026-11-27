@@ -5,3 +5,4 @@ dist/
 *.log
 *.db
 *.db-journal
+portal-config.json

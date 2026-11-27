@@ -4,6 +4,12 @@ LegitMonitorAgent is a Windows desktop agent for L.E.G.I.T Innovation Hub rental
 
 The eight Python modules at the repository root were reconstructed from the supplied Python 3.12 PyInstaller executable. Their compiled instructions, branch destinations, exception handlers, and function signatures match the reference bytecode across 69 code objects after ignoring source-location metadata and no-op instructions. Original source formatting and comments are unavailable.
 
+## Replacement portal
+
+The new frontend and backend live in [`portal/`](portal/README.md). They provide a React dashboard, a local Node.js/SQLite server, owner sign-in, rental-user management, session photos, device records, and activity search. The portal is delivered as source code with local-run instructions.
+
+Use `run_with_portal.py` to connect the recovered Windows agent to the replacement portal. Download `portal-config.json` from the portal's Setup page and place it beside the launcher. It selects the new API endpoints and a separate local event queue for that portal. The original recovered modules remain the reference-verified version described below.
+
 ## Application flow
 
 1. Create the local SQLite database and read the device's BIOS serial number, manufacturer, model, and hostname through WMI.
@@ -131,7 +137,7 @@ Run the tests with Python 3.12 from the repository root.
 py -3.12 -m unittest discover -s tests -v
 ```
 
-Six tests pass in the recovery environment. The bytecode comparison recursively checks all 69 code objects in the eight modules, including module setup, classes, methods, nested callbacks, jump destinations, exception ranges, and function signatures. It compiles the reconstructed source and compares it with the preserved reference without executing the reference application.
+Nine monitor tests pass in the recovery environment, including three tests for the replacement-portal launcher. The bytecode comparison recursively checks all 69 code objects in the eight modules, including module setup, classes, methods, nested callbacks, jump destinations, exception ranges, and function signatures. It compiles the reconstructed source and compares it with the preserved reference without executing the reference application.
 
 The other tests use temporary SQLite databases, synthetic browser history, and mocked network calls. They cover event serialization, acknowledged-row cleanup, browser baseline and restart behavior, offline retention, sync payloads, and empty queues.
 
