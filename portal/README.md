@@ -25,6 +25,25 @@ Open `http://127.0.0.1:3000` and sign in with those owner credentials. The serve
 
 The frontend build is required before starting. After editing frontend code, run `npm run build` again. Restart the backend after server changes.
 
+## Forgot password
+
+The owner sign-in page includes **Forgot password?**. Owners and rental users can also open `/auth/forgot-password`, select their account type, and enter their registered email. Rental users still sign in to the monitor agent after resetting their password.
+
+To enable delivery, configure these ignored `.env` settings and restart the server:
+
+```dotenv
+RESEND_API_KEY=your-resend-api-key
+EMAIL_FROM=Legit Rental Hub <recovery@your-verified-domain.com>
+```
+
+Use a Resend account with a verified sender/domain and permission to send to your users. No emails are sent during automated tests. Without these settings the form explains that recovery is unavailable; it never displays reset tokens. Delivery errors are logged without including links, email addresses, or provider credentials. Check your provider dashboard if delivery fails.
+
+Links expire after 30 minutes and can be used once. Passwords must contain 12–256 characters and match the confirmation field. Successful resets invalidate other reset links and existing account sessions. Disabled rental accounts cannot reset their password. Requests are limited per IP and account, and responses do not reveal whether an account exists.
+
+This local-only server sends links to `http://127.0.0.1:PORT`. Open them **on the computer running the portal**. Remote self-service requires a reachable HTTPS deployment and gateway configuration, which has not been set up. The application remains unhosted.
+
+Owner password changes are saved in `data/portal.db` and survive restarts. `ADMIN_PASSWORD` is only the initial password for a new owner email. Keep the database backed up. If email is unavailable, rental users can ask the owner to reset their password through Users.
+
 ## Connect a monitor agent
 
 1. Create a rental user through the Users page. These credentials are separate from the portal owner's credentials.
@@ -53,7 +72,7 @@ Recent-device status means an event arrived in the last five minutes. Idle agent
 
 The Node server stores structured data in `portal/data/portal.db` and verification images in `portal/data/photos/`. Set `DATA_DIR` in `.env` to choose another local storage directory. Back up that directory to retain accounts and activity. User photos and database contents are ignored by Git.
 
-Owner authentication uses the credentials in `.env` with an HttpOnly, SameSite cookie. The local gateway removes caller-supplied identity headers and inserts its trusted owner identity only after cookie validation. Administrative mutations require a matching Origin header. Rental-user passwords use individually salted PBKDF2-SHA256 hashes. Login attempts are rate-limited, and photo routes require owner authorization.
+Owner authentication uses a salted password hash stored in SQLite with an HttpOnly, SameSite cookie. The `.env` credentials initialize that hash on first startup only; changing `ADMIN_PASSWORD` afterward does not overwrite a reset password. The local gateway removes caller-supplied identity headers and inserts its trusted owner identity only after cookie validation. Administrative mutations require a matching Origin header. Rental-user passwords use individually salted PBKDF2-SHA256 hashes. Login attempts are rate-limited, and photo routes require owner authorization.
 
 The API uses a storage adapter so its persistence logic can also be exercised with isolated SQLite databases during tests. Schema definitions are in `db/schema.js`. Generated SQL migrations and their metadata are in `drizzle/`. Append migrations with `npm run db:generate` when the schema changes. Applied migrations must remain immutable.
 
@@ -78,6 +97,6 @@ npm test
 npm run build
 ```
 
-Automated tests cover password hashing, admin identity and Origin checks, protected photos, rejected credentials, retry deduplication, device binding, owner isolation, revocation, login throttling, and local owner sign-in/sign-out. The local-server test starts a temporary loopback server with a temporary database and shuts it down afterward.
+Automated tests cover password hashing, admin identity and Origin checks, protected photos, rejected credentials, retry deduplication, device binding, owner isolation, revocation, login throttling, local owner sign-in/sign-out, reset expiry and single use, session revocation, account privacy, recovery throttling, concurrent reset requests, and email failures. The local-server test starts a temporary loopback server with a temporary database and shuts it down afterward.
 
 The frontend production build and automated backend tests are verified. Visual browser QA remains unverified because the managed preview relay was unavailable. Windows camera capture and end-to-end operation with a real laptop remain unverified. The lost backend's internal behavior could not be recovered, so this implementation follows the contracts found in the monitor agent.

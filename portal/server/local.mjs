@@ -5,6 +5,8 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "./api.mjs";
+import { hashPassword, verifyPassword } from "./security.mjs";
+import { createPasswordRecovery, configuredMailer } from "./password-reset.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PORT || 3000);
@@ -42,6 +44,16 @@ for (const name of (await readdir(path.join(root, "drizzle")))
     sqlite.exec("ROLLBACK");
     throw error;
   }
+}
+// Environment credentials bootstrap the owner once. Resets persist across restarts.
+if (
+  !sqlite
+    .prepare("SELECT email FROM owner_credentials WHERE email=?")
+    .get(adminEmail)
+) {
+  sqlite
+    .prepare("INSERT INTO owner_credentials(email,password_hash) VALUES (?,?)")
+    .run(adminEmail, await hashPassword(adminPassword));
 }
 function prepare(sql) {
   let args = [];
@@ -112,7 +124,7 @@ function equal(a, b) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 const page = (error = "") =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Legit Rental Hub</title><style>body{margin:0;background:#f2f6f4;color:#243b33;font:16px system-ui;min-height:100vh;display:grid;place-items:center}form{background:white;border:1px solid #dce7e1;border-radius:16px;padding:36px;width:min(360px,75vw);box-shadow:0 16px 60px #173e2610}h1{font-size:25px;margin-bottom:8px}p{color:#7e9086;line-height:1.6}label{display:block;margin-top:20px;font-size:14px}input{display:block;margin-top:8px;padding:12px;box-sizing:border-box;width:100%;border:1px solid #d8e4de;border-radius:7px;font:inherit}button{margin-top:24px;background:#16745a;color:white;padding:13px;border:0;border-radius:7px;width:100%;font:inherit;cursor:pointer}.error{color:#ad4e42}</style></head><body><form method="post" action="/auth/login"><h1>Legit Rental Hub</h1><p>Sign in to your local owner workspace.</p>${error ? '<p class="error">' + error + "</p>" : ""}<label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form></body></html>`;
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Legit Rental Hub</title><style>body{margin:0;background:#f2f6f4;color:#243b33;font:16px system-ui;min-height:100vh;display:grid;place-items:center}form{background:white;border:1px solid #dce7e1;border-radius:16px;padding:36px;width:min(360px,75vw);box-shadow:0 16px 60px #173e2610}h1{font-size:25px;margin-bottom:8px}p{color:#7e9086;line-height:1.6}label{display:block;margin-top:20px;font-size:14px}input{display:block;margin-top:8px;padding:12px;box-sizing:border-box;width:100%;border:1px solid #d8e4de;border-radius:7px;font:inherit}button{margin-top:24px;background:#16745a;color:white;padding:13px;border:0;border-radius:7px;width:100%;font:inherit;cursor:pointer}.error{color:#ad4e42}</style></head><body><form method="post" action="/auth/login"><h1>Legit Rental Hub</h1><p>Sign in to your local owner workspace.</p>${error ? '<p class="error">' + error + "</p>" : ""}<label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button><p><a href="/auth/forgot-password">Forgot password?</a></p></form></body></html>`;
 function redirect(location, cookie) {
   return new Response(null, {
     status: 303,
@@ -122,10 +134,25 @@ function redirect(location, cookie) {
     },
   });
 }
+const recoverPassword = createPasswordRecovery({
+  sqlite,
+  origin,
+  clearOwnerSessions: () => sessions.clear(),
+  sendMail: configuredMailer(),
+});
 async function dispatch(request, bytes, headers) {
   const url = new URL(request.url, origin);
   if (headers.get("host") !== new URL(origin).host)
     return new Response("Use " + origin, { status: 400 });
+  const recovery = await recoverPassword({
+    pathname: url.pathname,
+    method: request.method,
+    headers,
+    form: new URLSearchParams(bytes.toString()),
+    address: request.socket.remoteAddress,
+    url,
+  });
+  if (recovery) return recovery;
   const sid = (headers.get("cookie") || "").match(
     /(?:^|;\s*)portal_session=([a-f0-9]{64})(?:;|$)/,
   )?.[1];
@@ -163,9 +190,19 @@ async function dispatch(request, bytes, headers) {
         headers: { "Content-Type": "text/html" },
       });
     const form = new URLSearchParams(bytes.toString());
+    const storedHash = sqlite
+      .prepare("SELECT password_hash FROM owner_credentials WHERE email=?")
+      .get(adminEmail).password_hash;
+    const passwordValid = await verifyPassword(
+      (form.get("password") || "").slice(0, 257),
+      storedHash,
+    );
     if (
       !equal((form.get("email") || "").trim().toLowerCase(), adminEmail) ||
-      !equal(form.get("password") || "", adminPassword)
+      !passwordValid ||
+      sqlite
+        .prepare("SELECT password_hash FROM owner_credentials WHERE email=?")
+        .get(adminEmail).password_hash !== storedHash
     )
       return new Response(page("Invalid email or password."), {
         status: 401,

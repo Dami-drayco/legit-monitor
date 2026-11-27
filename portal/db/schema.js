@@ -58,3 +58,20 @@ export const loginAttempts = sqliteTable("login_attempts", {
   attempts: integer("attempts").notNull().default(0),
   windowStart: integer("window_start").notNull(),
 });
+
+export const ownerCredentials = sqliteTable("owner_credentials", {
+  email: text("email").primaryKey(),
+  passwordHash: text("password_hash").notNull(),
+});
+export const passwordResets = sqliteTable("password_resets", {
+  tokenHash: text("token_hash").primaryKey(),
+  kind: text("kind").notNull(),
+  accountId: text("account_id").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  expiresAt: integer("expires_at").notNull(),
+});
+export const passwordResetAttempts = sqliteTable("password_reset_attempts", {
+  key: text("key").primaryKey(),
+  attempts: integer("attempts").notNull(),
+  windowStart: integer("window_start").notNull(),
+});
